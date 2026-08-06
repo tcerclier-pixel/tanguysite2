@@ -142,14 +142,9 @@ h1,h2,h3{ font-weight:300; margin:0; }
   transition:color .5s var(--ease);
   white-space:nowrap;
 }
-.bar__nav a::after{
-  content:""; position:absolute; left:0; bottom:0; width:100%; height:1px;
-  background:currentColor; transform:scaleX(0); transform-origin:right;
-  transition:transform .6s var(--slow);
-}
+/* Pas de filet sous les entrées : seule la couleur signale le survol
+   et la page courante. */
 .bar__nav a:hover{ color:var(--off); }
-.bar__nav a:hover::after,
-.bar__nav a.is-current::after{ transform:scaleX(1); transform-origin:left; }
 .bar__nav a.is-current{ color:var(--off); }
 
 @media (max-width:560px){
@@ -265,15 +260,30 @@ h1,h2,h3{ font-weight:300; margin:0; }
    ═══════════════════════════════════════════════════════════ */
 .about{
   display:grid; gap:clamp(2rem,5vw,4.5rem);
-  align-items:center;
   max-width:64rem;
 }
-@media (min-width:800px){ .about{ grid-template-columns:minmax(210px,15.5rem) 1fr; } }
 
-/* Le cadrage carré recentre sur la gauche : c'est là qu'est le sujet
+/* Sur grand écran, la photo et le bloc de texte partagent la même rangée
+   et s'étirent à la même hauteur : le haut de la photo se cale sur la
+   première ligne, le bas sur la dernière. Le lien « Écrivez-moi » est
+   descendu dans une rangée à part, sinon il allongerait la colonne de
+   texte et casserait cet alignement. */
+@media (min-width:800px){
+  .about{
+    grid-template-columns:minmax(210px,15.5rem) 1fr;
+    align-items:stretch;
+    row-gap:2rem;
+  }
+  .about__photo{ grid-area:1/1; aspect-ratio:auto; }
+  .about__text { grid-area:1/2; }
+  .more        { grid-area:2/2; }
+}
+
+/* Le cadrage recentre sur la gauche : c'est là qu'est le sujet
    de la photo d'atelier. Passe à `center` si tu changes de photo. */
 .about__photo{
   aspect-ratio:1;
+  min-height:0;
   background:#171716 left center/cover;
 }
 
@@ -291,17 +301,16 @@ h1,h2,h3{ font-weight:300; margin:0; }
 .about__text p:last-child{ margin-bottom:0; }
 .about__text strong{ font-weight:400; color:var(--off); }
 
-/* Renvoi discret vers la page Contact, en fin de texte */
+/* Renvoi discret vers la page Contact, en fin de texte. Sans filet :
+   c'est la flèche qui s'écarte au survol qui fait l'affordance. */
 .more{
   display:inline-flex; align-items:center; gap:.55rem;
-  margin-top:2rem;
-  padding-bottom:.35rem;
+  justify-self:start;
   color:var(--dim);
-  border-bottom:1px solid var(--line);
-  transition:color .5s var(--ease), border-color .5s var(--ease), gap .5s var(--slow);
+  transition:color .5s var(--ease), gap .5s var(--slow);
 }
 .more::after{ content:"→"; letter-spacing:0; }
-.more:hover{ color:var(--off); border-bottom-color:var(--off); gap:1rem; }
+.more:hover{ color:var(--off); gap:1rem; }
 
 /* ═══════════════════════════════════════════════════════════
    CONTACT
@@ -505,8 +514,7 @@ h1,h2,h3{ font-weight:300; margin:0; }
            role="img" aria-label="Tanguy Mackiewicz"></div>
 
       <div class="about__text">
-        <p class="mono" style="color:var(--faint)">À propos</p>
-        <p style="margin-top:1.6rem">
+        <p>
           Vidéaste et réalisateur, installé à Grenoble, au cœur des Alpes, je tire
           mon inspiration de la montagne et des grands espaces, autant que des arts
           et de l'artisanat.<br>
@@ -524,8 +532,9 @@ h1,h2,h3{ font-weight:300; margin:0; }
           Aujourd'hui, j'ai la chance de les raconter.</strong>
         </p>
 
-        <a class="more mono" href="#contact">Écrivez-moi</a>
       </div>
+
+      <a class="more mono" href="#contact">Écrivez-moi</a>
 
     </div>
   </div>
