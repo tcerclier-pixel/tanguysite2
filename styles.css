@@ -278,9 +278,10 @@ noscript .work-card:is(:hover, :focus-visible)::after { transform: rotate(90deg)
 .prose p + p { margin-top: 1em; }
 .email { display: inline-block; color: var(--nav-white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; overflow-wrap: anywhere; }
 
-dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; padding: var(--header-room) var(--gutter) max(20px, env(safe-area-inset-bottom)); color: #f7f8f6; background: var(--graphite); }
+dialog { position: fixed; isolation: isolate; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; padding: var(--header-room) var(--gutter) max(20px, env(safe-area-inset-bottom)); color: #f7f8f6; background: transparent; }
 dialog[open] { display: grid; grid-template-rows: auto minmax(120px, 1fr) auto; gap: clamp(12px, 2svh, 24px); }
-dialog::backdrop { background: var(--graphite); }
+dialog::before { content: ''; position: fixed; z-index: -1; inset: -14px; background: linear-gradient(rgba(24, 35, 29, .62), rgba(24, 35, 29, .72)), url('Assets Site Tanguy/FILMS/web/ecrins-fond.jpg') center / cover no-repeat; filter: blur(9px); pointer-events: none; }
+dialog::backdrop { background: rgba(24, 35, 29, .45); }
 .screening-top, .screening-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .screening-stage { display: grid; place-items: center; container-type: size; min-height: 0; }
 #screening-media { --screening-ratio: 1.333333; position: relative; width: 100%; width: min(100%, calc(100cqh * var(--screening-ratio))); aspect-ratio: var(--screening-ratio); max-height: 100%; }
@@ -289,7 +290,7 @@ dialog::backdrop { background: var(--graphite); }
 #screening-type, #screening-index, #screening-note, #screening-contact { color: #c1cbc3; }
 #screening-note { margin-top: 6px; max-width: 62ch; font-size: 13px; line-height: 1.5; }
 .screening-links { display: flex; align-items: center; gap: clamp(15px, 3.2vw, 55px); }
-#screening-contact { font-size: 12px; padding-block: 10px; text-decoration: underline; text-underline-offset: .3em; white-space: nowrap; }
+#screening-contact { font-size: 12px; padding-block: 10px; text-decoration: none; white-space: nowrap; }
 .screening-links button:hover, #screening-close:hover, #screening-contact:hover { color: white; }
 dialog :focus-visible { outline-color: var(--sage); }
 #screening-close { display: inline-flex; min-height: 44px; gap: 8px; align-items: center; font-size: 13px; }

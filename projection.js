@@ -37,6 +37,12 @@
     const byId = id => document.getElementById(id);
     const homeSlides = [byId('home-film-slide-a'), byId('home-film-slide-b')];
     if (!homeSlides.every(Boolean) || !films.length) return;
+    const introStartAt = Number(homeSlides[0].dataset.startAt);
+    if (introStartAt > 0) {
+      const seekIntro = () => { homeSlides[0].currentTime = introStartAt; };
+      if (homeSlides[0].readyState >= 1) seekIntro();
+      else homeSlides[0].addEventListener('loadedmetadata', seekIntro, { once: true });
+    }
     const homeFilmOrderTitles = [
       'Bannière Saison 1 - Corusque',
       'Souvenirs de famille - Les Écrins',
