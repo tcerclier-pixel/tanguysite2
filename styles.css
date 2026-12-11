@@ -156,7 +156,7 @@ main:has(> .gallery:target, > .chapter:target) > .home { display: none; }
 .chapter { min-height: 100dvh; padding: calc(var(--header-room) + 1rem) max(var(--gutter), calc((100% - 1580px) / 2)) max(2rem, 8svh); display: grid; grid-template-columns: 1fr 2fr; align-content: center; align-items: start; gap: var(--gutter); }
 .chapter > h2 { color: var(--nav-grey); font-size: clamp(27px, 2.6vw, 40px); font-weight: 350; line-height: 1.1; letter-spacing: .06em; }
 .about, .contact { position: relative; isolation: isolate; overflow: clip; background: var(--graphite); }
-.about { grid-template-columns: minmax(0, 1.2fr) minmax(14rem, .8fr); gap: clamp(28px, 6vw, 88px); }
+.about { grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 88px); }
 .about-photo { align-self: center; }
 .about-photo img { width: 100%; height: auto; }
 .about::before, .contact::before {
@@ -176,7 +176,7 @@ main:has(> .gallery:target, > .chapter:target) > .home { display: none; }
   align-content: stretch;
   align-items: stretch;
 }
-.contact-intro { max-width: 56ch; color: #a7a8a2; font-weight: 350; line-height: 1.7; text-align: justify; }
+.contact-intro { align-self: end; max-width: 56ch; margin-bottom: clamp(2.5rem, 8svh, 4rem); color: #a7a8a2; font-weight: 350; line-height: 1.7; text-align: justify; }
 .contact-footer { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; }
 .contact .email { color: var(--nav-white); text-decoration: none; }
 .contact-socials { display: flex; justify-content: flex-end; gap: clamp(18px, 3vw, 48px); }

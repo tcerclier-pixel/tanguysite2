@@ -5,7 +5,7 @@
 const filmDirectory = 'Assets Site Tanguy/FILMS/web/';
 window.portfolioFilms = [
   {
-    title: 'Souvenirs des Ecrins',
+    title: 'Souvenirs de famille - Les Écrins',
     category: 'Montagne',
     note: 'Un carnet de marche, des sentiers d’alpage aux crêtes des Écrins.',
     alt: 'Deux randonneurs de dos remontent un sentier d’alpage sous les nuages.',
@@ -62,7 +62,7 @@ window.portfolioFilms = [
   {
     title: 'Souvenirs de famille - Fontainebleau',
     category: 'Projet personnel',
-    note: 'Un film personnel autour de souvenirs partagés à Fontainebleau, dans la continuité de Souvenirs des Écrins.',
+    note: 'Un film personnel autour de souvenirs partagés à Fontainebleau, dans la continuité de Souvenirs de famille - Les Écrins.',
     alt: 'Une main touche un mur dans un plan en noir et blanc.',
     poster: filmDirectory + 'fontainebleau.jpg',
     preview: filmDirectory + 'fontainebleau-extrait.mp4',
