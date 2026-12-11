@@ -385,6 +385,8 @@
     workNext.addEventListener('click', () => changeWork(1));
     workVideo.addEventListener('playing', () => {
       const clip = workPreviewSource(films[workIndex]);
+      const aspectRatio = workVideo.videoWidth / workVideo.videoHeight;
+      workVideo.classList.toggle('is-four-three', Math.abs(aspectRatio - 4 / 3) < 0.02);
       workVideo.hidden = !mayPlayWork() || !clip || workVideo.currentSrc !== new URL(clip, document.baseURI).href;
     });
     workVideo.addEventListener('error', () => { workVideo.hidden = true; });
