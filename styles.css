@@ -79,6 +79,7 @@ main:has(> .gallery:target, > .chapter:target) > .home { display: none; }
   pointer-events: auto;
 }
 .site-header :focus-visible, .home :focus-visible { outline-color: var(--nav-white); }
+.signature a:focus-visible { outline: none; color: var(--nav-white); }
 .signature h1 {
   font-size: clamp(.8rem, 1.05vw, 1rem);
   font-weight: 800;

@@ -37,6 +37,24 @@
     const byId = id => document.getElementById(id);
     const homeSlides = [byId('home-film-slide-a'), byId('home-film-slide-b')];
     if (!homeSlides.every(Boolean) || !films.length) return;
+    const homeFilmOrderTitles = [
+      'Bannière Saison 1 - Corusque',
+      'Souvenirs de famille - Les Écrins',
+      "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
+      'Quest for Speed - Marathon de Paris 2025',
+      'Unboxing - Atelier de céramique Sasha Mackiewicz',
+      'Soirée Baldoria - AVNIER x Cupra',
+      'Souvenirs de famille - Fontainebleau',
+      'Making of Saison 1 - Corusque',
+      'Bannière mi Saison - Corusque'
+    ];
+    const homeFilmOrder = homeFilmOrderTitles.map(title => films.findIndex(film => film.title === title));
+    if (homeFilmOrder.length !== films.length ||
+        homeFilmOrder.some(index => index < 0) ||
+        new Set(homeFilmOrder).size !== films.length) {
+      console.error('The homepage carousel order must contain each portfolio film exactly once.');
+      return;
+    }
     const montageOpen = byId('montage-open');
     const dialog = byId('screening');
     const media = byId('screening-media');
@@ -62,12 +80,12 @@
     const actions = { Film: 'Voir le film', Extrait: 'Voir l’extrait', Photographie: 'Ouvrir l’image' };
     const action = film => actions[medium(film)];
     const wrapped = value => (value + films.length) % films.length;
-    const openingHomeFilmIndex = films.findIndex(film => film.title === 'Souvenirs de famille - Fontainebleau');
     let activeLink;
     let screeningIndex = 0;
     let screeningOpener;
     let activeHomeSlide = 0;
-    let homeFilmIndex = openingHomeFilmIndex === -1 ? 0 : openingHomeFilmIndex;
+    let homeOrderPosition = 0;
+    let homeFilmIndex = homeFilmOrder[homeOrderPosition];
     let homeSlideTimer;
     let workIndex = -1;
     let workInView = false;
@@ -107,21 +125,23 @@
       return activeLink === homeLink && !document.hidden && !dialog.open && !motion.matches;
     }
 
-    function scheduleHomeFilm(delay = 5000, index = (homeFilmIndex + 1) % films.length) {
+    function scheduleHomeFilm(delay = 5000, position = (homeOrderPosition + 1) % homeFilmOrder.length) {
       clearTimeout(homeSlideTimer);
       if (!canPlayHome()) return;
-      homeSlideTimer = setTimeout(() => showHomeFilm(index), delay);
+      homeSlideTimer = setTimeout(() => showHomeFilm(position), delay);
     }
 
-    function showHomeFilm(index) {
+    function showHomeFilm(position) {
       if (!canPlayHome()) return;
       const nextSlide = 1 - activeHomeSlide;
       const incoming = homeSlides[nextSlide];
       const outgoing = homeSlides[activeHomeSlide];
+      const index = homeFilmOrder[position];
+      const nextPosition = (position + 1) % homeFilmOrder.length;
       const film = films[index];
       const failed = () => {
         console.error('Impossible de lire la vidéo du film : ' + film.backdrop, incoming.error);
-        scheduleHomeFilm(1200, (index + 1) % films.length);
+        scheduleHomeFilm(1200, nextPosition);
       };
       const activate = async () => {
         if (!canPlayHome()) return;
@@ -130,7 +150,7 @@
         } catch (error) {
           if (error.name !== 'AbortError') {
             console.error('Impossible de démarrer la vidéo du film : ' + film.backdrop, error);
-            scheduleHomeFilm(1200, (index + 1) % films.length);
+            scheduleHomeFilm(1200, nextPosition);
           }
           return;
         }
@@ -138,6 +158,7 @@
           incoming.pause();
           return;
         }
+        homeOrderPosition = position;
         homeFilmIndex = index;
         activeHomeSlide = nextSlide;
         incoming.classList.add('is-active');
