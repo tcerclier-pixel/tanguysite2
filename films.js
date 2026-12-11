@@ -17,6 +17,7 @@ window.portfolioFilms = [
   },
   {
     title: "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
+    galleryTitle: "Sous l'arbre · Atelier de céramique Sasha Mackiewicz",
     category: 'Céramique',
     note: 'À Grenoble, l’Atelier Sasha Mackiewicz invite à modeler l’argile sous un arbre.',
     alt: 'Des mains façonnent le bord d’un récipient en argile.',
@@ -28,6 +29,7 @@ window.portfolioFilms = [
   },
   {
     title: 'Quest for Speed - Marathon de Paris 2025',
+    galleryTitle: 'Quest for Speed · Marathon de Paris 2025',
     category: 'Marathon de Paris 2025',
     note: 'Le marathon de Paris 2025 à la cadence du peloton.',
     alt: 'Un peloton de marathoniens court face à la caméra dans une rue de Paris.',
@@ -39,6 +41,7 @@ window.portfolioFilms = [
   },
   {
     title: 'Unboxing - Atelier de céramique Sasha Mackiewicz',
+    galleryTitle: 'Unboxing · Atelier de céramique Sasha Mackiewicz',
     category: 'Céramique',
     note: 'Un tour de potier sort du carton, un premier vase prend forme.',
     alt: 'Une céramiste façonne un vase sur un tour dans un atelier lumineux.',
@@ -50,6 +53,7 @@ window.portfolioFilms = [
   },
   {
     title: 'Bannière Saison 1 - Corusque',
+    galleryTitle: 'Bannière Saison 1 · Corusque',
     category: 'Bord de mer',
     note: 'Du port aux hauteurs de Marseille pour la première saison photo de Corusque.',
     alt: 'Des voiliers au mouillage dans le reflet du soleil.',
@@ -70,6 +74,7 @@ window.portfolioFilms = [
   },
   {
     title: 'Soirée Baldoria - AVNIER x Cupra',
+    galleryTitle: 'Soirée Baldoria · AVNIER x Cupra',
     category: 'Événement',
     note: 'Une soirée pour célébrer le lancement de la collaboration entre AVNIER et CUPRA.',
     alt: 'Deux femmes portant des tee-shirts Baldoria échangent dans un atelier.',
@@ -79,6 +84,7 @@ window.portfolioFilms = [
   },
   {
     title: 'Bannière mi Saison - Corusque',
+    galleryTitle: 'Bannière mi Saison · Corusque',
     category: 'Bord de mer',
     note: 'La bannière de mi-saison de Corusque, tournée à Marseille.',
     alt: 'Une rue de Marseille longe la mer au pied des immeubles.',
@@ -88,6 +94,7 @@ window.portfolioFilms = [
   },
   {
     title: 'Making of Saison 1 - Corusque',
+    galleryTitle: 'Making of Saison 1 · Corusque',
     category: 'Coulisses',
     note: 'Dans les coulisses de la première saison de Corusque.',
     alt: 'Un membre de l’équipe, casquette sur la tête, regarde les toits de Marseille.',

@@ -79,6 +79,7 @@
     const medium = film => film.video || film.player ? 'Film' : film.preview ? 'Extrait' : 'Photographie';
     const actions = { Film: 'Voir le film', Extrait: 'Voir l’extrait', Photographie: 'Ouvrir l’image' };
     const action = film => actions[medium(film)];
+    const galleryTitle = film => film.galleryTitle || film.title;
     const wrapped = value => (value + films.length) % films.length;
     let activeLink;
     let screeningIndex = 0;
@@ -295,9 +296,9 @@
       workPoster.src = film.backdropPoster;
       workPoster.alt = film.alt;
       byId('work-preview-action').textContent = action(film);
-      workOpen.setAttribute('aria-label', action(film) + ' · ' + film.title);
-      workPrev.setAttribute('aria-label', 'Aperçu précédent · ' + films[wrapped(index - 1)].title);
-      workNext.setAttribute('aria-label', 'Aperçu suivant · ' + films[wrapped(index + 1)].title);
+      workOpen.setAttribute('aria-label', action(film) + ' · ' + galleryTitle(film));
+      workPrev.setAttribute('aria-label', 'Aperçu précédent · ' + galleryTitle(films[wrapped(index - 1)]));
+      workNext.setAttribute('aria-label', 'Aperçu suivant · ' + galleryTitle(films[wrapped(index + 1)]));
       cards.forEach((card, i) => {
         card.classList.toggle('is-current', i === index);
         card.setAttribute('aria-current', String(i === index));
@@ -314,11 +315,11 @@
       card.type = 'button';
       card.className = 'work-card';
       card.dataset.filmIndex = String(index);
-      card.setAttribute('aria-label', action(film) + ' · ' + film.title);
+      card.setAttribute('aria-label', action(film) + ' · ' + galleryTitle(film));
       card.setAttribute('aria-haspopup', 'dialog');
       const title = document.createElement('span');
       title.className = 'work-title';
-      title.textContent = film.title;
+      title.textContent = galleryTitle(film);
       const sign = document.createElement('span');
       sign.className = 'work-sign';
       sign.setAttribute('aria-hidden', 'true');
