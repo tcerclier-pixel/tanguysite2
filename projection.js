@@ -96,45 +96,86 @@
     }
 
     function labelHomeFilm() {
-      const label = 'Voir le film · ' + films[homeFilmIndex].title;
+      const film = films[homeFilmIndex];
+      byId('home-film-title').textContent = film.title;
+      const label = 'Voir le film · ' + film.title;
       if (montageOpen.getAttribute('aria-label') !== label) montageOpen.setAttribute('aria-label', label);
     }
 
-    function scheduleHomeFilm() {
+    function canPlayHome() {
+      return activeLink === homeLink && !document.hidden && !dialog.open && !motion.matches;
+    }
+
+    function scheduleHomeFilm(delay = 8000, index = (homeFilmIndex + 1) % films.length) {
       clearTimeout(homeSlideTimer);
-      if (activeLink !== homeLink || document.hidden || dialog.open || motion.matches) return;
-      homeSlideTimer = setTimeout(() => showHomeFilm((homeFilmIndex + 1) % films.length), 5500);
+      if (!canPlayHome()) return;
+      homeSlideTimer = setTimeout(() => showHomeFilm(index), delay);
     }
 
     function showHomeFilm(index) {
+      if (!canPlayHome()) return;
       const nextSlide = 1 - activeHomeSlide;
       const incoming = homeSlides[nextSlide];
       const outgoing = homeSlides[activeHomeSlide];
       const film = films[index];
-      const activate = () => {
-        incoming.onload = null;
-        incoming.onerror = null;
+      const failed = () => {
+        console.error('Impossible de lire la vidéo du film : ' + film.backdrop, incoming.error);
+        scheduleHomeFilm(1200, (index + 1) % films.length);
+      };
+      const activate = async () => {
+        if (!canPlayHome()) return;
+        try {
+          await incoming.play();
+        } catch (error) {
+          if (error.name !== 'AbortError') {
+            console.error('Impossible de démarrer la vidéo du film : ' + film.backdrop, error);
+            scheduleHomeFilm(1200, (index + 1) % films.length);
+          }
+          return;
+        }
+        if (!canPlayHome()) {
+          incoming.pause();
+          return;
+        }
         homeFilmIndex = index;
         activeHomeSlide = nextSlide;
         incoming.classList.add('is-active');
         outgoing.classList.remove('is-active');
         labelHomeFilm();
         scheduleHomeFilm();
+        setTimeout(() => {
+          if (!outgoing.classList.contains('is-active')) {
+            outgoing.pause();
+            outgoing.removeAttribute('src');
+            outgoing.load();
+          }
+        }, 1000);
       };
-      const source = new URL(film.backdropPoster, document.baseURI).href;
 
-      incoming.onload = activate;
-      incoming.onerror = () => {
-        incoming.onload = null;
-        incoming.onerror = null;
-        console.error('Impossible de charger l’image du film : ' + film.backdropPoster);
-      };
-      if (incoming.src === source && incoming.complete && incoming.naturalWidth) activate();
-      else incoming.src = film.backdropPoster;
+      incoming.pause();
+      incoming.removeAttribute('src');
+      incoming.poster = film.backdropPoster;
+      incoming.addEventListener('canplay', activate, { once: true });
+      incoming.addEventListener('error', failed, { once: true });
+      incoming.src = film.backdrop;
+      incoming.load();
     }
 
     function syncPlayback() {
       syncWorkPreview();
+      clearTimeout(homeSlideTimer);
+      if (!canPlayHome()) {
+        homeSlides.forEach(video => video.pause());
+        return;
+      }
+      const currentVideo = homeSlides[activeHomeSlide];
+      if (currentVideo.paused) {
+        currentVideo.play().catch(error => {
+          if (error.name !== 'AbortError' && canPlayHome()) {
+            console.error('Impossible de démarrer la vidéo d’accueil.', error);
+          }
+        });
+      }
       scheduleHomeFilm();
     }
 

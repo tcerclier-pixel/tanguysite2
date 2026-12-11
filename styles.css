@@ -108,18 +108,24 @@ main:has(> .gallery:target, > .chapter:target) > .home { display: none; }
 #montage-open { position: absolute; inset: 0; width: 100%; height: 100%; }
 #montage-open:focus-visible { outline: none; }
 #montage-open:focus-visible > span { outline: 1px solid currentColor; outline-offset: 3px; }
-#montage-open > span {
+#montage-open > .home-film-cue {
   position: absolute;
   right: max(var(--home-inset), env(safe-area-inset-right));
   bottom: var(--home-footer-inset);
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: baseline;
-  font-size: .8rem;
+  column-gap: .35em;
+  max-width: min(40rem, calc(100vw - max(var(--home-inset), env(safe-area-inset-left)) - max(var(--home-inset), env(safe-area-inset-right))));
+  text-align: right;
+  font-size: clamp(.625rem, .8vw, .8rem);
   font-weight: 460;
   letter-spacing: .06em;
   opacity: 1;
 }
-#montage-open > span span { margin-left: .4em; }
+#home-film-action { white-space: nowrap; }
+#home-film-action span { margin-left: .4em; }
 .home-role {
   position: absolute;
   z-index: 1;
@@ -299,6 +305,7 @@ dialog :focus-visible { outline-color: var(--sage); }
   .signature h1 { font-size: clamp(.625rem, 2.8vw, .75rem); }
   .home-nav { flex-direction: column; align-items: flex-end; gap: 0; }
   .home-nav a { min-width: 44px; justify-content: flex-end; font-size: .625rem; letter-spacing: .16em; }
+  #montage-open > .home-film-cue { max-width: min(60vw, calc(100vw - max(var(--home-inset), env(safe-area-inset-left)) - max(var(--home-inset), env(safe-area-inset-right)))); }
   .controls button { width: 32px; }
   .chapter { grid-template-columns: 1fr; gap: 28px; }
   .prose, .contact { font-size: 15px; }

@@ -84,13 +84,17 @@
   <main id="contenu">
     <section class="home" id="projecteur" aria-labelledby="page-title">
       <div class="home-backdrop" aria-hidden="true">
-        <img class="home-film-slide is-active" id="home-film-slide-a"
-             src="Assets%20Site%20Tanguy/FILMS/web/ecrins-fond.jpg"
-             alt="" width="1600" height="1074" fetchpriority="high">
-        <img class="home-film-slide" id="home-film-slide-b" alt="" width="1600" height="1074">
+        <video class="home-film-slide is-active" id="home-film-slide-a"
+               src="Assets%20Site%20Tanguy/FILMS/web/ecrins-fond.mp4"
+               poster="Assets%20Site%20Tanguy/FILMS/web/ecrins-fond.jpg"
+               muted playsinline loop preload="auto"></video>
+        <video class="home-film-slide" id="home-film-slide-b" muted playsinline loop preload="none"></video>
       </div>
       <button id="montage-open" type="button" aria-haspopup="dialog" hidden>
-        <span>Voir le film <span aria-hidden="true">↗</span></span>
+        <span class="home-film-cue">
+          <span id="home-film-title"></span>
+          <span id="home-film-action">— Voir le film <span aria-hidden="true">↗</span></span>
+        </span>
       </button>
       <p class="home-role">Vidéaste</p>
     </section>
