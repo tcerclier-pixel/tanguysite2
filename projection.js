@@ -57,7 +57,7 @@
       'Unboxing - Atelier de céramique Sasha Mackiewicz',
       'Souvenirs de famille - Fontainebleau',
       "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
-      'Soirée Baldoria - AVNIER x Cupra',
+      'Événement Baldoria - AVNIER x Cupra',
       'Bannière Saison 1 - Corusque',
       'Bannière mi Saison - Corusque'
     ];
@@ -83,18 +83,17 @@
     const workOpen = byId('work-preview-open');
     const workPrev = byId('work-preview-prev');
     const workNext = byId('work-preview-next');
-    const screeningStage = dialog.querySelector('.screening-stage');
     const header = document.querySelector('.site-header');
     const main = byId('contenu');
     const homeLink = header.querySelector('.signature a');
     const navigation = [...header.querySelectorAll('a')];
     const homeTitle = document.title;
-    const contactAddress = document.querySelector('.email').href;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const padded = value => String(value).padStart(2, '0');
     const medium = film => film.video || film.player ? 'Film' : film.preview ? 'Extrait' : 'Photographie';
     const actions = { Film: 'Voir le film', Extrait: 'Voir l’extrait', Photographie: 'Ouvrir l’image' };
     const action = film => actions[medium(film)];
+    const screeningType = film => film.category === 'Promotionnel' ? 'Film promotionnel' : film.category;
     const workPreviewSource = film => film.video || film.backdrop;
     const isFourThree = ratio => Math.abs(ratio - 4 / 3) < 0.02;
     const setFilmAspect = (element, film, sourceRatio) => {
@@ -260,7 +259,6 @@
       }
       media.replaceChildren();
       media.style.removeProperty('--screening-ratio');
-      screeningStage.classList.remove('is-four-three');
     }
 
     function showScreening(index) {
@@ -268,10 +266,9 @@
       screeningIndex = index;
       clearScreening();
       byId('screening-title').textContent = film.title;
-      byId('screening-type').textContent = medium(film) + ' · ' + film.category;
+      byId('screening-type').textContent = screeningType(film);
       screeningNote.textContent = film.note || '';
       screeningNote.hidden = !film.note;
-      byId('screening-contact').href = contactAddress + '?subject=' + encodeURIComponent('À propos de ' + film.title);
       screeningCount.textContent = padded(index + 1) + ' / ' + padded(films.length);
       screeningPrev.setAttribute('aria-label', 'Projet précédent · ' + films[wrapped(index - 1)].title);
       screeningNext.setAttribute('aria-label', 'Projet suivant · ' + films[wrapped(index + 1)].title);
@@ -285,13 +282,12 @@
         viewer.poster = film.backdropPoster;
         viewer.addEventListener('loadedmetadata', () => {
           if (viewer.parentElement === media && viewer.videoHeight) {
-            const { aspectRatio, fourThree } = setFilmAspect(
+            const { aspectRatio } = setFilmAspect(
               viewer,
               film,
               viewer.videoWidth / viewer.videoHeight
             );
             media.style.setProperty('--screening-ratio', String(aspectRatio));
-            screeningStage.classList.toggle('is-four-three', fourThree);
           }
         }, { once: true });
         viewer.src = source;

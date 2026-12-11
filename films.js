@@ -25,7 +25,7 @@ window.portfolioFilms = [
     alt: 'Des mains façonnent le bord d’un récipient en argile.',
     poster: filmDirectory + 'sous-l-arbre.jpg',
     preview: filmDirectory + 'sous-l-arbre-apercu.mp4',
-    backdrop: filmDirectory + 'sous-l-arbre-apercu.mp4',
+    backdrop: filmDirectory + 'sous-l-arbre-fond.mp4',
     backdropPoster: filmDirectory + 'sous-l-arbre-fond.jpg',
     previewDuration: 3.3,
     video: filmDirectory + 'sous-l-arbre.mp4'
@@ -66,7 +66,7 @@ window.portfolioFilms = [
     alt: 'Des voiliers au mouillage dans le reflet du soleil.',
     poster: filmDirectory + 'saison-1.jpg',
     preview: filmDirectory + 'saison-1-apercu.mp4',
-    backdrop: filmDirectory + 'saison-1-apercu.mp4',
+    backdrop: filmDirectory + 'saison-1-epines.mp4',
     backdropPoster: filmDirectory + 'saison-1-fond.jpg',
     previewDuration: 4.8,
     video: filmDirectory + 'saison-1.mp4'
@@ -85,14 +85,14 @@ window.portfolioFilms = [
     displayAspectRatio: 4 / 3
   },
   {
-    title: 'Soirée Baldoria - AVNIER x Cupra',
-    galleryTitle: 'Soirée Baldoria · AVNIER x Cupra',
+    title: 'Événement Baldoria - AVNIER x Cupra',
+    galleryTitle: 'Événement Baldoria · AVNIER x Cupra',
     category: 'Promotionnel',
-    note: 'Une soirée de lancement de la collaboration entre les marques AVNIER et CUPRA, organisée par Baldoria, avec peut-être une prestation live de Disiz.',
+    note: 'Un événement de lancement de la collaboration entre les marques AVNIER et CUPRA, organisé par Baldoria, avec peut-être une prestation live de Disiz.',
     alt: 'Deux femmes portant des tee-shirts Baldoria échangent dans un atelier.',
     poster: filmDirectory + 'baldoria.jpg',
     preview: filmDirectory + 'baldoria-extrait.mp4',
-    backdrop: filmDirectory + 'baldoria-salle-bleue.mp4',
+    backdrop: filmDirectory + 'baldoria-debut.mp4',
     previewDuration: 8,
     video: filmDirectory + 'baldoria.mp4'
   },
