@@ -301,9 +301,10 @@
     }
 
     function syncWorkPreview() {
-      const clip = films[workIndex]?.backdrop;
+      const clip = films[workIndex]?.video || films[workIndex]?.backdrop;
       if (!clip || !mayPlayWork()) {
         workVideo.pause();
+        if (workVideo.currentTime > 0) workVideo.currentTime = 0;
         workVideo.hidden = true;
         return;
       }

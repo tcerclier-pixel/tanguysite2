@@ -1,5 +1,5 @@
-// La galerie utilise les extraits plein écran et ouvre les films complets au clic.
-// previewDuration définit en secondes le temps d’affichage de chaque extrait sur l’accueil.
+// Les vidéos complètes sont lues dans les aperçus de Réalisations.
+// previewDuration définit la durée de chaque extrait du carrousel d’accueil.
 // « video » accepte aussi un MP4 distant. Pour un lecteur Vimeo ou YouTube,
 // utiliser « embed » avec son lien de partage et « preview » pour l’extrait.
 const filmDirectory = 'Assets Site Tanguy/FILMS/web/';
