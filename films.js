@@ -27,9 +27,7 @@ window.portfolioFilms = [
     preview: filmDirectory + 'sous-l-arbre-apercu.mp4',
     backdrop: filmDirectory + 'sous-l-arbre-fond.mp4',
     backdropPoster: filmDirectory + 'sous-l-arbre-fond.jpg',
-    video: filmDirectory + 'sous-l-arbre.mp4',
-    screeningAspectRatio: 4 / 3,
-    screeningObjectFit: 'cover'
+    video: filmDirectory + 'sous-l-arbre.mp4'
   },
   {
     title: 'Quest for Speed - Marathon de Paris 2025',
