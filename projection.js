@@ -54,9 +54,9 @@
     const homeFilmOrderTitles = [
       'Bannière Saison 1 - Corusque',
       'Souvenirs de famille - Les Écrins',
-      "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
-      'Quest for Speed - Marathon de Paris 2025',
       'Unboxing - Atelier de céramique Sasha Mackiewicz',
+      'Quest for Speed - Marathon de Paris 2025',
+      "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
       'Soirée Baldoria - AVNIER x Cupra',
       'Souvenirs de famille - Fontainebleau',
       'Making of Saison 1 - Corusque',
@@ -182,8 +182,6 @@
         labelHomeFilm();
         scheduleHomeFilm();
         outgoing.pause();
-        outgoing.removeAttribute('src');
-        outgoing.load();
       };
 
       incoming.pause();
