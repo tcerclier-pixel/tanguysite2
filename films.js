@@ -78,7 +78,7 @@ window.portfolioFilms = [
     video: filmDirectory + 'baldoria.mp4'
   },
   {
-    title: 'Bannière Mi Saison - Corusque',
+    title: 'Bannière mi Saison - Corusque',
     category: 'Bord de mer',
     note: 'La bannière de mi-saison de Corusque, tournée à Marseille.',
     alt: 'Une rue de Marseille longe la mer au pied des immeubles.',
