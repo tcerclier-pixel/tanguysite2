@@ -94,6 +94,7 @@
     const medium = film => film.video || film.player ? 'Film' : film.preview ? 'Extrait' : 'Photographie';
     const actions = { Film: 'Voir le film', Extrait: 'Voir l’extrait', Photographie: 'Ouvrir l’image' };
     const action = film => actions[medium(film)];
+    const workPreviewSource = film => film.video || film.backdrop;
     const galleryTitle = film => film.galleryTitle || film.title;
     const wrapped = value => (value + films.length) % films.length;
     let activeLink;
@@ -301,7 +302,7 @@
     }
 
     function syncWorkPreview() {
-      const clip = films[workIndex]?.video || films[workIndex]?.backdrop;
+      const clip = workPreviewSource(films[workIndex]);
       if (!clip || !mayPlayWork()) {
         workVideo.pause();
         if (workVideo.currentTime > 0) workVideo.currentTime = 0;
@@ -320,8 +321,9 @@
       if (dialog.open || index === workIndex) return;
       workIndex = index;
       const film = films[index];
+      const previewSource = workPreviewSource(film);
       workVideo.hidden = true;
-      if (workVideo.hasAttribute('src') && workVideo.getAttribute('src') !== film.backdrop) {
+      if (workVideo.hasAttribute('src') && workVideo.getAttribute('src') !== previewSource) {
         workVideo.pause();
         workVideo.removeAttribute('src');
         workVideo.load();
@@ -382,7 +384,7 @@
     workPrev.addEventListener('click', () => changeWork(-1));
     workNext.addEventListener('click', () => changeWork(1));
     workVideo.addEventListener('playing', () => {
-      const clip = films[workIndex]?.backdrop;
+      const clip = workPreviewSource(films[workIndex]);
       workVideo.hidden = !mayPlayWork() || !clip || workVideo.currentSrc !== new URL(clip, document.baseURI).href;
     });
     workVideo.addEventListener('error', () => { workVideo.hidden = true; });
