@@ -11,3 +11,6 @@
 
 # Vercel
 .vercel
+
+# Films de montage locaux ; les exports diffusés par le site sont dans FILMS/web.
+/Assets Site Tanguy/FILMS/*.[mM][oO][vV]
