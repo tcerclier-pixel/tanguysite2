@@ -275,7 +275,6 @@ noscript .work-card:is(:hover, :focus-visible)::after { transform: rotate(90deg)
 .work-preview-nav button { display: grid; width: 44px; height: 44px; place-items: center; color: white; }
 .prose { max-width: 62ch; line-height: 1.65; text-align: justify; }
 .prose p + p { margin-top: 1em; }
-.about-closing { max-width: 38ch; color: var(--nav-white); }
 .email { display: inline-block; color: var(--nav-white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; overflow-wrap: anywhere; }
 
 dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; padding: var(--header-room) var(--gutter) max(20px, env(safe-area-inset-bottom)); color: #f7f8f6; background: var(--graphite); }
