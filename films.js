@@ -13,7 +13,9 @@ window.portfolioFilms = [
     preview: filmDirectory + 'ecrins-apercu.mp4',
     backdrop: filmDirectory + 'ecrins-apercu.mp4',
     backdropPoster: filmDirectory + 'ecrins-fond.jpg',
-    video: filmDirectory + 'ecrins.mp4'
+    video: filmDirectory + 'ecrins.mp4',
+    screeningAspectRatio: 4 / 3,
+    screeningObjectFit: 'cover'
   },
   {
     title: "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
@@ -25,7 +27,9 @@ window.portfolioFilms = [
     preview: filmDirectory + 'sous-l-arbre-apercu.mp4',
     backdrop: filmDirectory + 'sous-l-arbre-fond.mp4',
     backdropPoster: filmDirectory + 'sous-l-arbre-fond.jpg',
-    video: filmDirectory + 'sous-l-arbre.mp4'
+    video: filmDirectory + 'sous-l-arbre.mp4',
+    screeningAspectRatio: 4 / 3,
+    screeningObjectFit: 'cover'
   },
   {
     title: 'Quest for Speed - Marathon de Paris 2025',

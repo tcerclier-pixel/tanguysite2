@@ -87,9 +87,7 @@ main:has(> .chapter:target) > .gallery { display: none; }
 }
 
 #work-preview-open { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
-#work-preview-open:focus-visible { outline: none; }
-.open-cue { position: absolute; display: inline-flex; align-items: baseline; gap: .65em; font-size: 12px; letter-spacing: .04em; opacity: 0; transition: opacity .16s; }
-#work-preview-open:is(:hover, :focus-visible) .open-cue { opacity: 1; }
+#work-preview-open:focus-visible { outline: 2px solid white; outline-offset: -4px; }
 .controls, .counter { display: flex; align-items: center; }
 #screening-type { font-size: 12px; letter-spacing: .065em; }
 .controls { flex: none; }
@@ -232,7 +230,6 @@ noscript .work-card:is(:hover, :focus-visible)::after { transform: rotate(90deg)
 }
 #work-preview-frame.is-four-three-cropped #work-preview-poster,
 #work-preview-frame.is-four-three-cropped #work-preview-video { object-fit: cover; }
-#work-preview-open .open-cue { right: var(--gutter); bottom: max(1rem, 3svh); color: white; }
 .work-preview-nav { position: absolute; right: 0; top: -44px; display: none; pointer-events: auto; }
 .work-preview-nav button { display: grid; width: 44px; height: 44px; place-items: center; color: white; }
 .prose { max-width: 62ch; line-height: 1.65; text-align: justify; }
@@ -257,7 +254,6 @@ dialog :focus-visible { outline-color: var(--sage); }
 #screening-close { display: grid; width: 44px; height: 44px; place-items: center; }
 #screening-close span { font-size: 26px; font-weight: 300; line-height: 1; }
 
-@media (hover: none) { .open-cue { opacity: 1; } }
 @media (hover: none), (max-width: 680px) {
   .work-preview-nav { display: flex; }
 }
@@ -300,5 +296,5 @@ dialog :focus-visible { outline-color: var(--sage); }
   .works-browser, .gallery noscript { top: 50%; height: min(360px, calc(100% - 1rem)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-nav a, .open-cue, .work-card, .work-title, .work-note, .work-sign, noscript .work-card::after { transition: none; }
+  .site-nav a, .work-card, .work-title, .work-note, .work-sign, noscript .work-card::after { transition: none; }
 }

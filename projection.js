@@ -61,11 +61,17 @@
     const screeningType = film => film.category === 'Promotionnel' ? 'Film promotionnel' : film.category;
     const workPreviewSource = film => film.video || film.backdrop;
     const isFourThree = ratio => Math.abs(ratio - 4 / 3) < 0.02;
-    const setFilmAspect = (element, film, sourceRatio) => {
-      const aspectRatio = film.displayAspectRatio || sourceRatio;
+    const setFilmAspect = (
+      element,
+      film,
+      sourceRatio,
+      displayAspectRatio = film.displayAspectRatio,
+      displayObjectFit = film.displayObjectFit
+    ) => {
+      const aspectRatio = displayAspectRatio || sourceRatio;
       const fourThree = isFourThree(aspectRatio);
       element.classList.toggle('is-four-three', fourThree);
-      element.classList.toggle('is-four-three-cropped', fourThree && film.displayObjectFit === 'cover');
+      element.classList.toggle('is-four-three-cropped', fourThree && displayObjectFit === 'cover');
       return { aspectRatio, fourThree };
     };
     const galleryTitle = film => film.galleryTitle || film.title;
@@ -134,7 +140,9 @@
             const { aspectRatio } = setFilmAspect(
               viewer,
               film,
-              viewer.videoWidth / viewer.videoHeight
+              viewer.videoWidth / viewer.videoHeight,
+              film.screeningAspectRatio,
+              film.screeningObjectFit
             );
             media.style.setProperty('--screening-ratio', String(aspectRatio));
           }
@@ -204,7 +212,6 @@
       }
       workPoster.src = film.backdropPoster;
       workPoster.alt = film.alt;
-      byId('work-preview-action').textContent = action(film);
       workOpen.setAttribute('aria-label', action(film) + ' · ' + galleryTitle(film));
       workPrev.setAttribute('aria-label', 'Aperçu précédent · ' + galleryTitle(films[wrapped(index - 1)]));
       workNext.setAttribute('aria-label', 'Aperçu suivant · ' + galleryTitle(films[wrapped(index + 1)]));
