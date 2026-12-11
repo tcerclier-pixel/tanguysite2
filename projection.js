@@ -113,6 +113,7 @@
 
     function updateView(focus) {
       activeLink = navigation.find(link => link.hash === location.hash) || homeLink;
+      header.classList.toggle('is-home-view', activeLink === homeLink);
       if (dialog.open) {
         screeningOpener = null;
         dialog.close();

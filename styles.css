@@ -103,7 +103,8 @@ main:has(> .gallery:target, > .chapter:target) > .home { display: none; }
   white-space: nowrap;
   transition: color .18s ease;
 }
-.home-nav .nav-works, .home-nav a:focus-visible { color: var(--nav-white); }
+.home-nav a[aria-current="page"], .home-nav a:focus-visible,
+.site-header.is-home-view .home-nav .nav-works { color: var(--nav-white); }
 @media (hover: hover) {
   .home-nav a:hover { color: var(--nav-white); }
 }
