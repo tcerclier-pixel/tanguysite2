@@ -52,13 +52,13 @@
       else homeSlides[0].addEventListener('loadedmetadata', seekIntro, { once: true });
     }
     const homeFilmOrderTitles = [
-      'Bannière Saison 1 - Corusque',
+      'Making of Saison 1 - Corusque',
       'Unboxing - Atelier de céramique Sasha Mackiewicz',
       'Souvenirs de famille - Fontainebleau',
       'Quest for Speed - Marathon de Paris 2025',
       "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
       'Soirée Baldoria - AVNIER x Cupra',
-      'Making of Saison 1 - Corusque',
+      'Bannière Saison 1 - Corusque',
       'Bannière mi Saison - Corusque'
     ];
     const homeFilmOrder = homeFilmOrderTitles.map(title => films.findIndex(film => film.title === title));
