@@ -142,9 +142,24 @@
       return activeLink === homeLink && !document.hidden && !dialog.open && !motion.matches;
     }
 
+    function preloadHomeFilm(position) {
+      const incoming = homeSlides[1 - activeHomeSlide];
+      const index = homeFilmOrder[position];
+      if (incoming.dataset.homeFilmIndex === String(index)) return;
+      incoming.pause();
+      incoming.removeAttribute('src');
+      incoming.load();
+      incoming.poster = films[index].backdropPoster;
+      incoming.dataset.homeFilmIndex = String(index);
+      incoming.preload = 'auto';
+      incoming.src = films[index].backdrop;
+      incoming.load();
+    }
+
     function scheduleHomeFilm(delay = homeFilmDuration(homeFilmIndex), position = (homeOrderPosition + 1) % homeFilmOrder.length) {
       clearTimeout(homeSlideTimer);
       if (!canPlayHome()) return;
+      preloadHomeFilm(position);
       homeSlideTimer = setTimeout(() => showHomeFilm(position), delay);
     }
 
@@ -156,6 +171,7 @@
       const index = homeFilmOrder[position];
       const nextPosition = (position + 1) % homeFilmOrder.length;
       const film = films[index];
+      outgoing.pause();
       const failed = () => {
         console.error('Impossible de lire la vidéo du film : ' + film.backdrop, incoming.error);
         scheduleHomeFilm(1200, nextPosition);
@@ -182,16 +198,17 @@
         outgoing.classList.remove('is-active');
         labelHomeFilm();
         scheduleHomeFilm();
-        outgoing.pause();
       };
 
-      incoming.pause();
-      incoming.removeAttribute('src');
-      incoming.poster = film.backdropPoster;
-      incoming.addEventListener('canplay', activate, { once: true });
-      incoming.addEventListener('error', failed, { once: true });
-      incoming.src = film.backdrop;
-      incoming.load();
+      if (incoming.dataset.homeFilmIndex !== String(index)) preloadHomeFilm(position);
+      if (incoming.error) {
+        failed();
+      } else if (incoming.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+        activate();
+      } else {
+        incoming.addEventListener('canplay', activate, { once: true });
+        incoming.addEventListener('error', failed, { once: true });
+      }
     }
 
     function syncPlayback() {
