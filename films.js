@@ -40,7 +40,7 @@ window.portfolioFilms = [
     preview: filmDirectory + 'quest-for-speed-apercu.mp4',
     backdrop: filmDirectory + 'quest-for-speed-apercu.mp4',
     backdropPoster: filmDirectory + 'quest-for-speed-fond.jpg',
-    previewDuration: 7.1,
+    previewDuration: 4.8,
     video: filmDirectory + 'quest-for-speed.mp4'
   },
   {
@@ -55,7 +55,8 @@ window.portfolioFilms = [
     backdropPoster: filmDirectory + 'unboxing-fond.jpg',
     previewDuration: 6.9,
     video: filmDirectory + 'unboxing.mp4',
-    displayAspectRatio: 4 / 3
+    displayAspectRatio: 4 / 3,
+    displayObjectFit: 'cover'
   },
   {
     title: 'Bannière Saison 1 - Corusque',
@@ -80,7 +81,8 @@ window.portfolioFilms = [
     preview: filmDirectory + 'fontainebleau-apercu.mp4',
     backdrop: filmDirectory + 'fontainebleau-apercu.mp4',
     previewDuration: 3.3,
-    video: filmDirectory + 'fontainebleau.mp4'
+    video: filmDirectory + 'fontainebleau.mp4',
+    displayAspectRatio: 4 / 3
   },
   {
     title: 'Soirée Baldoria - AVNIER x Cupra',
@@ -116,6 +118,7 @@ window.portfolioFilms = [
     preview: filmDirectory + 'making-of-saison-1-apercu.mp4',
     backdrop: filmDirectory + 'making-of-saison-1-apercu.mp4',
     previewDuration: 3.3,
-    video: filmDirectory + 'making-of-saison-1.mp4'
+    video: filmDirectory + 'making-of-saison-1.mp4',
+    displayAspectRatio: 4 / 3
   }
 ];

@@ -53,9 +53,9 @@
     }
     const homeFilmOrderTitles = [
       'Making of Saison 1 - Corusque',
+      'Quest for Speed - Marathon de Paris 2025',
       'Unboxing - Atelier de céramique Sasha Mackiewicz',
       'Souvenirs de famille - Fontainebleau',
-      'Quest for Speed - Marathon de Paris 2025',
       "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
       'Soirée Baldoria - AVNIER x Cupra',
       'Bannière Saison 1 - Corusque',
@@ -97,10 +97,15 @@
     const action = film => actions[medium(film)];
     const workPreviewSource = film => film.video || film.backdrop;
     const isFourThree = ratio => Math.abs(ratio - 4 / 3) < 0.02;
-    const setHomeSlideAspect = (video, film) => {
-      const aspectRatio = film.displayAspectRatio || video.videoWidth / video.videoHeight;
-      video.classList.toggle('is-four-three', isFourThree(aspectRatio));
+    const setFilmAspect = (element, film, sourceRatio) => {
+      const aspectRatio = film.displayAspectRatio || sourceRatio;
+      const fourThree = isFourThree(aspectRatio);
+      element.classList.toggle('is-four-three', fourThree);
+      element.classList.toggle('is-four-three-cropped', fourThree && film.displayObjectFit === 'cover');
+      return { aspectRatio, fourThree };
     };
+    const setHomeSlideAspect = (video, film) =>
+      setFilmAspect(video, film, video.videoWidth / video.videoHeight);
     const galleryTitle = film => film.galleryTitle || film.title;
     const wrapped = value => (value + films.length) % films.length;
     let activeLink;
@@ -162,7 +167,7 @@
       incoming.removeAttribute('src');
       incoming.load();
       incoming.poster = films[index].backdropPoster;
-      incoming.classList.remove('is-four-three');
+      incoming.classList.remove('is-four-three', 'is-four-three-cropped');
       incoming.dataset.homeFilmIndex = String(index);
       incoming.preload = 'auto';
       incoming.addEventListener('loadedmetadata', () => {
@@ -187,7 +192,6 @@
       const index = homeFilmOrder[position];
       const nextPosition = (position + 1) % homeFilmOrder.length;
       const film = films[index];
-      outgoing.pause();
       const failed = () => {
         console.error('Impossible de lire la vidéo du film : ' + film.backdrop, incoming.error);
         scheduleHomeFilm(1200, nextPosition);
@@ -208,6 +212,7 @@
           incoming.pause();
           return;
         }
+        outgoing.pause();
         homeOrderPosition = position;
         homeFilmIndex = index;
         activeHomeSlide = nextSlide;
@@ -280,9 +285,13 @@
         viewer.poster = film.backdropPoster;
         viewer.addEventListener('loadedmetadata', () => {
           if (viewer.parentElement === media && viewer.videoHeight) {
-            const aspectRatio = film.displayAspectRatio || viewer.videoWidth / viewer.videoHeight;
+            const { aspectRatio, fourThree } = setFilmAspect(
+              viewer,
+              film,
+              viewer.videoWidth / viewer.videoHeight
+            );
             media.style.setProperty('--screening-ratio', String(aspectRatio));
-            screeningStage.classList.toggle('is-four-three', isFourThree(aspectRatio));
+            screeningStage.classList.toggle('is-four-three', fourThree);
           }
         }, { once: true });
         viewer.src = source;
@@ -340,6 +349,8 @@
       workIndex = index;
       const film = films[index];
       const previewSource = workPreviewSource(film);
+      setFilmAspect(workFrame, film, 0);
+      setFilmAspect(workVideo, film, 0);
       workVideo.hidden = true;
       if (workVideo.hasAttribute('src') && workVideo.getAttribute('src') !== previewSource) {
         workVideo.pause();
@@ -405,7 +416,8 @@
       const film = films[workIndex];
       const clip = workPreviewSource(film);
       const aspectRatio = workVideo.videoWidth / workVideo.videoHeight;
-      workVideo.classList.toggle('is-four-three', isFourThree(film.displayAspectRatio || aspectRatio));
+      setFilmAspect(workVideo, film, aspectRatio);
+      setFilmAspect(workFrame, film, aspectRatio);
       workVideo.hidden = !mayPlayWork() || !clip || workVideo.currentSrc !== new URL(clip, document.baseURI).href;
     });
     workVideo.addEventListener('error', () => { workVideo.hidden = true; });
