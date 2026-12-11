@@ -54,19 +54,20 @@
     const homeFilmOrderTitles = [
       'Bannière Saison 1 - Corusque',
       'Unboxing - Atelier de céramique Sasha Mackiewicz',
+      'Souvenirs de famille - Fontainebleau',
       'Quest for Speed - Marathon de Paris 2025',
-      'Souvenirs de famille - Les Écrins',
       "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
       'Soirée Baldoria - AVNIER x Cupra',
-      'Souvenirs de famille - Fontainebleau',
       'Making of Saison 1 - Corusque',
       'Bannière mi Saison - Corusque'
     ];
     const homeFilmOrder = homeFilmOrderTitles.map(title => films.findIndex(film => film.title === title));
-    if (homeFilmOrder.length !== films.length ||
-        homeFilmOrder.some(index => index < 0) ||
-        new Set(homeFilmOrder).size !== films.length) {
-      console.error('The homepage carousel order must contain each portfolio film exactly once.');
+    const ecrinsFilmIndex = films.findIndex(film => film.title === 'Souvenirs de famille - Les Écrins');
+    if (ecrinsFilmIndex < 0 ||
+        homeFilmOrder.length !== films.length - 1 ||
+        homeFilmOrder.some(index => index < 0 || index === ecrinsFilmIndex) ||
+        new Set(homeFilmOrder).size !== homeFilmOrder.length) {
+      console.error('The homepage carousel order must contain every film except the Ecrins film exactly once.');
       return;
     }
     const montageOpen = byId('montage-open');
