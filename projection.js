@@ -83,6 +83,7 @@
     const workOpen = byId('work-preview-open');
     const workPrev = byId('work-preview-prev');
     const workNext = byId('work-preview-next');
+    const screeningStage = dialog.querySelector('.screening-stage');
     const header = document.querySelector('.site-header');
     const main = byId('contenu');
     const homeLink = header.querySelector('.signature a');
@@ -95,6 +96,7 @@
     const actions = { Film: 'Voir le film', Extrait: 'Voir l’extrait', Photographie: 'Ouvrir l’image' };
     const action = film => actions[medium(film)];
     const workPreviewSource = film => film.video || film.backdrop;
+    const isFourThree = ratio => Math.abs(ratio - 4 / 3) < 0.02;
     const galleryTitle = film => film.galleryTitle || film.title;
     const wrapped = value => (value + films.length) % films.length;
     let activeLink;
@@ -240,6 +242,7 @@
       }
       media.replaceChildren();
       media.style.removeProperty('--screening-ratio');
+      screeningStage.classList.remove('is-four-three');
     }
 
     function showScreening(index) {
@@ -264,7 +267,9 @@
         viewer.poster = film.backdropPoster;
         viewer.addEventListener('loadedmetadata', () => {
           if (viewer.parentElement === media && viewer.videoHeight) {
-            media.style.setProperty('--screening-ratio', String(viewer.videoWidth / viewer.videoHeight));
+            const aspectRatio = viewer.videoWidth / viewer.videoHeight;
+            media.style.setProperty('--screening-ratio', String(aspectRatio));
+            screeningStage.classList.toggle('is-four-three', isFourThree(aspectRatio));
           }
         }, { once: true });
         viewer.src = source;
@@ -386,7 +391,7 @@
     workVideo.addEventListener('playing', () => {
       const clip = workPreviewSource(films[workIndex]);
       const aspectRatio = workVideo.videoWidth / workVideo.videoHeight;
-      workVideo.classList.toggle('is-four-three', Math.abs(aspectRatio - 4 / 3) < 0.02);
+      workVideo.classList.toggle('is-four-three', isFourThree(aspectRatio));
       workVideo.hidden = !mayPlayWork() || !clip || workVideo.currentSrc !== new URL(clip, document.baseURI).href;
     });
     workVideo.addEventListener('error', () => { workVideo.hidden = true; });
