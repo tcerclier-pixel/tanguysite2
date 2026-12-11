@@ -48,6 +48,8 @@
     const workOpen = byId('work-preview-open');
     const workPrev = byId('work-preview-prev');
     const workNext = byId('work-preview-next');
+    const mobileWorks = byId('works-mobile');
+    const mobileDots = byId('works-mobile-dots');
     const header = document.querySelector('.site-header');
     const main = byId('contenu');
     const worksLink = header.querySelector('.nav-works');
@@ -83,7 +85,8 @@
     let workInView = false;
 
     function focusView() {
-      byId(activeLink.hash.slice(1)).querySelector('h2').focus({ preventScroll: true });
+      const section = byId(activeLink.hash.slice(1)) || byId('realisations');
+      section.querySelector('h2').focus({ preventScroll: true });
     }
 
     function updateView(focus) {
@@ -219,6 +222,10 @@
         card.classList.toggle('is-current', i === index);
         card.setAttribute('aria-current', String(i === index));
       });
+      mobileCards.forEach((item, i) => {
+        item.open.setAttribute('aria-current', String(i === index));
+        item.dot.setAttribute('aria-current', String(i === index));
+      });
       syncWorkPreview();
     }
 
@@ -259,6 +266,43 @@
       return card;
     });
     byId('works-grid').replaceChildren(...cards);
+    const mobileCards = films.map((film, index) => {
+      const slide = document.createElement('article');
+      slide.className = 'mobile-work-slide';
+      slide.setAttribute('role', 'listitem');
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'mobile-work-open';
+      open.setAttribute('aria-label', action(film) + ' · ' + film.title);
+      open.setAttribute('aria-haspopup', 'dialog');
+      const category = document.createElement('span');
+      category.className = 'mobile-work-category';
+      category.textContent = screeningType(film);
+      const title = document.createElement('span');
+      title.className = 'mobile-work-title';
+      title.textContent = film.title;
+      const count = document.createElement('span');
+      count.className = 'mobile-work-count';
+      count.textContent = padded(index + 1) + ' / ' + padded(films.length);
+      open.append(category, title, count);
+      open.addEventListener('click', () => openFilm(index, open));
+      slide.append(open);
+
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'mobile-work-dot';
+      dot.setAttribute('aria-label', 'Aller au projet ' + padded(index + 1) + ' : ' + galleryTitle(film));
+      dot.addEventListener('click', () => slide.scrollIntoView({
+        behavior: motion.matches ? 'auto' : 'smooth',
+        block: 'start'
+      }));
+      mobileDots.append(dot);
+      return { slide, open, dot };
+    });
+    mobileWorks.replaceChildren(...mobileCards.map(item => item.slide));
+    mobileCards.forEach((item, index) => {
+      item.dot.setAttribute('aria-current', String(index === workIndex));
+    });
     workOpen.setAttribute('aria-haspopup', 'dialog');
     workOpen.addEventListener('click', () => openFilm(workIndex, workOpen));
     workPrev.hidden = workNext.hidden = films.length < 2;
@@ -358,8 +402,23 @@
         syncWorkPreview();
       }, { threshold: [0, 0.25] });
       observer.observe(workFrame);
+      const mobileObserver = new IntersectionObserver(entries => {
+        const current = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (current && current.intersectionRatio >= 0.4) {
+          selectWork(Number(current.target.dataset.filmIndex));
+        }
+      }, { threshold: [0.4, 0.6, 0.8] });
+      mobileCards.forEach(({ slide }, index) => {
+        slide.dataset.filmIndex = String(index);
+        mobileObserver.observe(slide);
+      });
     } else {
       workInView = true;
+    }
+    if (location.hash === '#realisations') {
+      history.replaceState(null, '', location.pathname + location.search);
     }
     updateView(Boolean(location.hash));
   }
