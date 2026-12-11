@@ -62,11 +62,12 @@
     const actions = { Film: 'Voir le film', Extrait: 'Voir l’extrait', Photographie: 'Ouvrir l’image' };
     const action = film => actions[medium(film)];
     const wrapped = value => (value + films.length) % films.length;
+    const openingHomeFilmIndex = films.findIndex(film => film.title === 'Souvenirs de famille - Fontainebleau');
     let activeLink;
     let screeningIndex = 0;
     let screeningOpener;
     let activeHomeSlide = 0;
-    let homeFilmIndex = 0;
+    let homeFilmIndex = openingHomeFilmIndex === -1 ? 0 : openingHomeFilmIndex;
     let homeSlideTimer;
     let workIndex = -1;
     let workInView = false;
@@ -106,7 +107,7 @@
       return activeLink === homeLink && !document.hidden && !dialog.open && !motion.matches;
     }
 
-    function scheduleHomeFilm(delay = 8000, index = (homeFilmIndex + 1) % films.length) {
+    function scheduleHomeFilm(delay = 5000, index = (homeFilmIndex + 1) % films.length) {
       clearTimeout(homeSlideTimer);
       if (!canPlayHome()) return;
       homeSlideTimer = setTimeout(() => showHomeFilm(index), delay);
@@ -143,13 +144,9 @@
         outgoing.classList.remove('is-active');
         labelHomeFilm();
         scheduleHomeFilm();
-        setTimeout(() => {
-          if (!outgoing.classList.contains('is-active')) {
-            outgoing.pause();
-            outgoing.removeAttribute('src');
-            outgoing.load();
-          }
-        }, 1000);
+        outgoing.pause();
+        outgoing.removeAttribute('src');
+        outgoing.load();
       };
 
       incoming.pause();
