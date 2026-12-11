@@ -54,8 +54,8 @@
     const homeFilmOrderTitles = [
       'Bannière Saison 1 - Corusque',
       'Unboxing - Atelier de céramique Sasha Mackiewicz',
-      'Souvenirs de famille - Les Écrins',
       'Quest for Speed - Marathon de Paris 2025',
+      'Souvenirs de famille - Les Écrins',
       "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
       'Soirée Baldoria - AVNIER x Cupra',
       'Souvenirs de famille - Fontainebleau',

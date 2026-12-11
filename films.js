@@ -53,7 +53,7 @@ window.portfolioFilms = [
     preview: filmDirectory + 'unboxing-apercu.mp4',
     backdrop: filmDirectory + 'unboxing-apercu.mp4',
     backdropPoster: filmDirectory + 'unboxing-fond.jpg',
-    previewDuration: 15.7,
+    previewDuration: 6.9,
     video: filmDirectory + 'unboxing.mp4'
   },
   {
