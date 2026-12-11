@@ -35,42 +35,7 @@
       backdropPoster: film.backdropPoster || film.poster
     }));
     const byId = id => document.getElementById(id);
-    const homeSlides = [byId('home-film-slide-a'), byId('home-film-slide-b')];
-    if (!homeSlides.every(Boolean) || !films.length) return;
-    const introStartAt = Number(homeSlides[0].dataset.startAt);
-    if (introStartAt > 0) {
-      const seekIntro = () => {
-        const intro = homeSlides[0];
-        if (intro.currentTime >= introStartAt) {
-          intro.classList.remove('is-seeking');
-          return;
-        }
-        intro.addEventListener('seeked', () => intro.classList.remove('is-seeking'), { once: true });
-        intro.currentTime = introStartAt;
-      };
-      if (homeSlides[0].readyState >= 1) seekIntro();
-      else homeSlides[0].addEventListener('loadedmetadata', seekIntro, { once: true });
-    }
-    const homeFilmOrderTitles = [
-      'Making of Saison 1 - Corusque',
-      'Quest for Speed - Marathon de Paris 2025',
-      'Unboxing - Atelier de céramique Sasha Mackiewicz',
-      'Souvenirs de famille - Fontainebleau',
-      "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
-      'Événement Baldoria - AVNIER x Cupra',
-      'Bannière Saison 1 - Corusque',
-      'Bannière mi Saison - Corusque'
-    ];
-    const homeFilmOrder = homeFilmOrderTitles.map(title => films.findIndex(film => film.title === title));
-    const ecrinsFilmIndex = films.findIndex(film => film.title === 'Souvenirs de famille - Les Écrins');
-    if (ecrinsFilmIndex < 0 ||
-        homeFilmOrder.length !== films.length - 1 ||
-        homeFilmOrder.some(index => index < 0 || index === ecrinsFilmIndex) ||
-        new Set(homeFilmOrder).size !== homeFilmOrder.length) {
-      console.error('The homepage carousel order must contain every film except the Ecrins film exactly once.');
-      return;
-    }
-    const montageOpen = byId('montage-open');
+    if (!films.length) return;
     const dialog = byId('screening');
     const media = byId('screening-media');
     const screeningPrev = byId('screening-prev');
@@ -85,9 +50,9 @@
     const workNext = byId('work-preview-next');
     const header = document.querySelector('.site-header');
     const main = byId('contenu');
-    const homeLink = header.querySelector('.signature a');
-    const navigation = [...header.querySelectorAll('a')];
-    const homeTitle = document.title;
+    const worksLink = header.querySelector('.nav-works');
+    const navigation = [...header.querySelectorAll('.site-nav a')];
+    const siteTitle = document.title;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const padded = value => String(value).padStart(2, '0');
     const medium = film => film.video || film.player ? 'Film' : film.preview ? 'Extrait' : 'Photographie';
@@ -103,33 +68,20 @@
       element.classList.toggle('is-four-three-cropped', fourThree && film.displayObjectFit === 'cover');
       return { aspectRatio, fourThree };
     };
-    const setHomeSlideAspect = (video, film) =>
-      setFilmAspect(video, film, video.videoWidth / video.videoHeight);
     const galleryTitle = film => film.galleryTitle || film.title;
     const wrapped = value => (value + films.length) % films.length;
     let activeLink;
     let screeningIndex = 0;
     let screeningOpener;
-    let activeHomeSlide = 0;
-    let homeOrderPosition = 0;
-    let homeFilmIndex = homeFilmOrder[homeOrderPosition];
-    let homeSlideTimer;
     let workIndex = -1;
     let workInView = false;
-    const homeFilmDuration = index => Math.round((films[index].previewDuration || 5) * 1000);
-    const initialHomeSlide = homeSlides[activeHomeSlide];
-    const setInitialHomeAspect = () => setHomeSlideAspect(initialHomeSlide, films[homeFilmIndex]);
-    if (initialHomeSlide.readyState >= 1) setInitialHomeAspect();
-    else initialHomeSlide.addEventListener('loadedmetadata', setInitialHomeAspect, { once: true });
 
     function focusView() {
-      const target = activeLink === homeLink ? homeLink : byId(activeLink.hash.slice(1)).querySelector('h2');
-      target.focus({ preventScroll: true });
+      byId(activeLink.hash.slice(1)).querySelector('h2').focus({ preventScroll: true });
     }
 
     function updateView(focus) {
-      activeLink = navigation.find(link => link.hash === location.hash) || homeLink;
-      header.classList.toggle('is-home-view', activeLink === homeLink);
+      activeLink = navigation.find(link => link.hash === location.hash) || worksLink;
       if (dialog.open) {
         screeningOpener = null;
         dialog.close();
@@ -140,114 +92,11 @@
         if (link === activeLink) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       }
-      document.title = activeLink === homeLink
-        ? homeTitle
+      document.title = activeLink === worksLink
+        ? siteTitle
         : activeLink.textContent.trim() + ' — ' + byId('page-title').textContent;
       if (focus) focusView();
-      syncPlayback();
-    }
-
-    function labelHomeFilm() {
-      const film = films[homeFilmIndex];
-      byId('home-film-title').textContent = film.title;
-      const label = 'Voir le film · ' + film.title;
-      if (montageOpen.getAttribute('aria-label') !== label) montageOpen.setAttribute('aria-label', label);
-    }
-
-    function canPlayHome() {
-      return activeLink === homeLink && !document.hidden && !dialog.open && !motion.matches;
-    }
-
-    function preloadHomeFilm(position) {
-      const incoming = homeSlides[1 - activeHomeSlide];
-      const index = homeFilmOrder[position];
-      if (incoming.dataset.homeFilmIndex === String(index)) return;
-      incoming.pause();
-      incoming.removeAttribute('src');
-      incoming.load();
-      incoming.poster = films[index].backdropPoster;
-      incoming.classList.remove('is-four-three', 'is-four-three-cropped');
-      incoming.dataset.homeFilmIndex = String(index);
-      incoming.preload = 'auto';
-      incoming.addEventListener('loadedmetadata', () => {
-        if (incoming.dataset.homeFilmIndex === String(index)) setHomeSlideAspect(incoming, films[index]);
-      }, { once: true });
-      incoming.src = films[index].backdrop;
-      incoming.load();
-    }
-
-    function scheduleHomeFilm(delay = homeFilmDuration(homeFilmIndex), position = (homeOrderPosition + 1) % homeFilmOrder.length) {
-      clearTimeout(homeSlideTimer);
-      if (!canPlayHome()) return;
-      preloadHomeFilm(position);
-      homeSlideTimer = setTimeout(() => showHomeFilm(position), delay);
-    }
-
-    function showHomeFilm(position) {
-      if (!canPlayHome()) return;
-      const nextSlide = 1 - activeHomeSlide;
-      const incoming = homeSlides[nextSlide];
-      const outgoing = homeSlides[activeHomeSlide];
-      const index = homeFilmOrder[position];
-      const nextPosition = (position + 1) % homeFilmOrder.length;
-      const film = films[index];
-      const failed = () => {
-        console.error('Impossible de lire la vidéo du film : ' + film.backdrop, incoming.error);
-        scheduleHomeFilm(1200, nextPosition);
-      };
-      const activate = async () => {
-        if (!canPlayHome()) return;
-        setHomeSlideAspect(incoming, film);
-        try {
-          await incoming.play();
-        } catch (error) {
-          if (error.name !== 'AbortError') {
-            console.error('Impossible de démarrer la vidéo du film : ' + film.backdrop, error);
-            scheduleHomeFilm(1200, nextPosition);
-          }
-          return;
-        }
-        if (!canPlayHome()) {
-          incoming.pause();
-          return;
-        }
-        outgoing.pause();
-        homeOrderPosition = position;
-        homeFilmIndex = index;
-        activeHomeSlide = nextSlide;
-        incoming.classList.add('is-active');
-        outgoing.classList.remove('is-active');
-        labelHomeFilm();
-        scheduleHomeFilm();
-      };
-
-      if (incoming.dataset.homeFilmIndex !== String(index)) preloadHomeFilm(position);
-      if (incoming.error) {
-        failed();
-      } else if (incoming.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
-        activate();
-      } else {
-        incoming.addEventListener('canplay', activate, { once: true });
-        incoming.addEventListener('error', failed, { once: true });
-      }
-    }
-
-    function syncPlayback() {
       syncWorkPreview();
-      clearTimeout(homeSlideTimer);
-      if (!canPlayHome()) {
-        homeSlides.forEach(video => video.pause());
-        return;
-      }
-      const currentVideo = homeSlides[activeHomeSlide];
-      if (currentVideo.paused) {
-        currentVideo.play().catch(error => {
-          if (error.name !== 'AbortError' && canPlayHome()) {
-            console.error('Impossible de démarrer la vidéo d’accueil.', error);
-          }
-        });
-      }
-      scheduleHomeFilm();
     }
 
     function clearScreening() {
@@ -311,7 +160,7 @@
       screeningOpener = opener;
       dialog.prepend(header);
       dialog.showModal();
-      syncPlayback();
+      syncWorkPreview();
       showScreening(index);
       byId('screening-close').focus({ preventScroll: true });
     }
@@ -426,7 +275,7 @@
       clearScreening();
       screeningOpener?.focus({ preventScroll: true });
       screeningOpener = null;
-      syncPlayback();
+      syncWorkPreview();
     });
     byId('screening-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
@@ -443,11 +292,6 @@
       control.hidden = films.length < 2;
     }
 
-    montageOpen.hidden = false;
-    labelHomeFilm();
-    montageOpen.addEventListener('click', () => {
-      openFilm(homeFilmIndex, montageOpen);
-    });
     function enableBrowsing(container, change) {
       let touchStart;
       let ignoreClickUntil = 0;
@@ -496,13 +340,11 @@
     window.addEventListener('hashchange', () => updateView(true));
     document.querySelector('.skip-link').addEventListener('click', event => {
       event.preventDefault();
-      if (activeLink === homeLink && !montageOpen.hidden) montageOpen.focus();
-      else focusView();
+      focusView();
     });
 
-    montageOpen.addEventListener('focus', labelHomeFilm);
-    document.addEventListener('visibilitychange', syncPlayback);
-    motion.addEventListener('change', syncPlayback);
+    document.addEventListener('visibilitychange', syncWorkPreview);
+    motion.addEventListener('change', syncWorkPreview);
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
         workInView = entries[entries.length - 1].intersectionRatio >= 0.25;

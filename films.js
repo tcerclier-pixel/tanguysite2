@@ -1,5 +1,4 @@
 // Les vidéos complètes sont lues dans les aperçus de Réalisations.
-// previewDuration définit la durée de chaque extrait du carrousel d’accueil.
 // « video » accepte aussi un MP4 distant. Pour un lecteur Vimeo ou YouTube,
 // utiliser « embed » avec son lien de partage et « preview » pour l’extrait.
 const filmDirectory = 'Assets Site Tanguy/FILMS/web/';
@@ -14,7 +13,6 @@ window.portfolioFilms = [
     preview: filmDirectory + 'ecrins-apercu.mp4',
     backdrop: filmDirectory + 'ecrins-apercu.mp4',
     backdropPoster: filmDirectory + 'ecrins-fond.jpg',
-    previewDuration: 3.3,
     video: filmDirectory + 'ecrins.mp4'
   },
   {
@@ -27,7 +25,6 @@ window.portfolioFilms = [
     preview: filmDirectory + 'sous-l-arbre-apercu.mp4',
     backdrop: filmDirectory + 'sous-l-arbre-fond.mp4',
     backdropPoster: filmDirectory + 'sous-l-arbre-fond.jpg',
-    previewDuration: 3.3,
     video: filmDirectory + 'sous-l-arbre.mp4'
   },
   {
@@ -40,7 +37,6 @@ window.portfolioFilms = [
     preview: filmDirectory + 'quest-for-speed-apercu.mp4',
     backdrop: filmDirectory + 'quest-for-speed-apercu.mp4',
     backdropPoster: filmDirectory + 'quest-for-speed-fond.jpg',
-    previewDuration: 4.8,
     video: filmDirectory + 'quest-for-speed.mp4'
   },
   {
@@ -53,7 +49,6 @@ window.portfolioFilms = [
     preview: filmDirectory + 'unboxing-apercu.mp4',
     backdrop: filmDirectory + 'unboxing-apercu.mp4',
     backdropPoster: filmDirectory + 'unboxing-fond.jpg',
-    previewDuration: 6.9,
     video: filmDirectory + 'unboxing.mp4',
     displayAspectRatio: 4 / 3,
     displayObjectFit: 'cover'
@@ -68,7 +63,6 @@ window.portfolioFilms = [
     preview: filmDirectory + 'saison-1-apercu.mp4',
     backdrop: filmDirectory + 'saison-1-epines.mp4',
     backdropPoster: filmDirectory + 'saison-1-fond.jpg',
-    previewDuration: 4.8,
     video: filmDirectory + 'saison-1.mp4'
   },
   {
@@ -80,7 +74,6 @@ window.portfolioFilms = [
     poster: filmDirectory + 'fontainebleau.jpg',
     preview: filmDirectory + 'fontainebleau-apercu.mp4',
     backdrop: filmDirectory + 'fontainebleau-apercu.mp4',
-    previewDuration: 3.3,
     video: filmDirectory + 'fontainebleau.mp4',
     displayAspectRatio: 4 / 3
   },
@@ -93,7 +86,6 @@ window.portfolioFilms = [
     poster: filmDirectory + 'baldoria.jpg',
     preview: filmDirectory + 'baldoria-extrait.mp4',
     backdrop: filmDirectory + 'baldoria-debut.mp4',
-    previewDuration: 8,
     video: filmDirectory + 'baldoria.mp4'
   },
   {
@@ -105,7 +97,6 @@ window.portfolioFilms = [
     poster: filmDirectory + 'mi-saison-marseille.jpg',
     preview: filmDirectory + 'mi-saison-marseille-apercu.mp4',
     backdrop: filmDirectory + 'mi-saison-marseille-apercu.mp4',
-    previewDuration: 2.4,
     video: filmDirectory + 'mi-saison-marseille.mp4'
   },
   {
@@ -117,7 +108,6 @@ window.portfolioFilms = [
     poster: filmDirectory + 'making-of-saison-1.jpg',
     preview: filmDirectory + 'making-of-saison-1-apercu.mp4',
     backdrop: filmDirectory + 'making-of-saison-1-apercu.mp4',
-    previewDuration: 3.3,
     video: filmDirectory + 'making-of-saison-1.mp4',
     displayAspectRatio: 4 / 3
   }
