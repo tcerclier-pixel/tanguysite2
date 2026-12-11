@@ -267,7 +267,7 @@
         viewer.poster = film.backdropPoster;
         viewer.addEventListener('loadedmetadata', () => {
           if (viewer.parentElement === media && viewer.videoHeight) {
-            const aspectRatio = viewer.videoWidth / viewer.videoHeight;
+            const aspectRatio = film.displayAspectRatio || viewer.videoWidth / viewer.videoHeight;
             media.style.setProperty('--screening-ratio', String(aspectRatio));
             screeningStage.classList.toggle('is-four-three', isFourThree(aspectRatio));
           }
@@ -389,9 +389,10 @@
     workPrev.addEventListener('click', () => changeWork(-1));
     workNext.addEventListener('click', () => changeWork(1));
     workVideo.addEventListener('playing', () => {
-      const clip = workPreviewSource(films[workIndex]);
+      const film = films[workIndex];
+      const clip = workPreviewSource(film);
       const aspectRatio = workVideo.videoWidth / workVideo.videoHeight;
-      workVideo.classList.toggle('is-four-three', isFourThree(aspectRatio));
+      workVideo.classList.toggle('is-four-three', isFourThree(film.displayAspectRatio || aspectRatio));
       workVideo.hidden = !mayPlayWork() || !clip || workVideo.currentSrc !== new URL(clip, document.baseURI).href;
     });
     workVideo.addEventListener('error', () => { workVideo.hidden = true; });

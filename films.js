@@ -54,7 +54,8 @@ window.portfolioFilms = [
     backdrop: filmDirectory + 'unboxing-apercu.mp4',
     backdropPoster: filmDirectory + 'unboxing-fond.jpg',
     previewDuration: 6.9,
-    video: filmDirectory + 'unboxing.mp4'
+    video: filmDirectory + 'unboxing.mp4',
+    displayAspectRatio: 4 / 3
   },
   {
     title: 'Bannière Saison 1 - Corusque',
