@@ -90,6 +90,8 @@ window.portfolioFilms = [
     alt: 'Deux femmes portant des tee-shirts Baldoria échangent dans un atelier.',
     poster: filmDirectory + 'baldoria.jpg',
     preview: filmDirectory + 'baldoria-extrait.mp4',
+    backdrop: filmDirectory + 'baldoria-salle-bleue.mp4',
+    previewDuration: 8,
     video: filmDirectory + 'baldoria.mp4'
   },
   {

@@ -97,6 +97,10 @@
     const action = film => actions[medium(film)];
     const workPreviewSource = film => film.video || film.backdrop;
     const isFourThree = ratio => Math.abs(ratio - 4 / 3) < 0.02;
+    const setHomeSlideAspect = (video, film) => {
+      const aspectRatio = film.displayAspectRatio || video.videoWidth / video.videoHeight;
+      video.classList.toggle('is-four-three', isFourThree(aspectRatio));
+    };
     const galleryTitle = film => film.galleryTitle || film.title;
     const wrapped = value => (value + films.length) % films.length;
     let activeLink;
@@ -109,6 +113,10 @@
     let workIndex = -1;
     let workInView = false;
     const homeFilmDuration = index => Math.round((films[index].previewDuration || 5) * 1000);
+    const initialHomeSlide = homeSlides[activeHomeSlide];
+    const setInitialHomeAspect = () => setHomeSlideAspect(initialHomeSlide, films[homeFilmIndex]);
+    if (initialHomeSlide.readyState >= 1) setInitialHomeAspect();
+    else initialHomeSlide.addEventListener('loadedmetadata', setInitialHomeAspect, { once: true });
 
     function focusView() {
       const target = activeLink === homeLink ? homeLink : byId(activeLink.hash.slice(1)).querySelector('h2');
@@ -154,8 +162,12 @@
       incoming.removeAttribute('src');
       incoming.load();
       incoming.poster = films[index].backdropPoster;
+      incoming.classList.remove('is-four-three');
       incoming.dataset.homeFilmIndex = String(index);
       incoming.preload = 'auto';
+      incoming.addEventListener('loadedmetadata', () => {
+        if (incoming.dataset.homeFilmIndex === String(index)) setHomeSlideAspect(incoming, films[index]);
+      }, { once: true });
       incoming.src = films[index].backdrop;
       incoming.load();
     }
@@ -182,6 +194,7 @@
       };
       const activate = async () => {
         if (!canPlayHome()) return;
+        setHomeSlideAspect(incoming, film);
         try {
           await incoming.play();
         } catch (error) {

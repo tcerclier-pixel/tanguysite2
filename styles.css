@@ -50,6 +50,7 @@ main:has(> .gallery:target, > .chapter:target) > .home { display: none; }
 .home-backdrop, .home-film-slide, .home-backdrop::before { position: absolute; inset: 0; width: 100%; height: 100%; }
 .home-backdrop { z-index: -1; pointer-events: none; }
 .home-film-slide { object-fit: cover; opacity: 0; }
+.home-film-slide.is-four-three { object-fit: contain; background: #000; }
 .home-film-slide.is-active { opacity: 1; }
 .home-film-slide.is-active.is-seeking { opacity: 0; }
 .home-backdrop::before {
