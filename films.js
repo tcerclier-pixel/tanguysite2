@@ -1,5 +1,5 @@
 // La galerie utilise les extraits plein écran et ouvre les films complets au clic.
-// Les repères du montage sont les débuts de plans, en secondes, dans les deux orientations.
+// previewDuration définit en secondes le temps d’affichage de chaque extrait sur l’accueil.
 // « video » accepte aussi un MP4 distant. Pour un lecteur Vimeo ou YouTube,
 // utiliser « embed » avec son lien de partage et « preview » pour l’extrait.
 const filmDirectory = 'Assets Site Tanguy/FILMS/web/';
@@ -11,9 +11,10 @@ window.portfolioFilms = [
     note: 'Un projet personnel : la beauté des liens qui unissent une famille, lors de quelques jours partagés en montagne, dans les Écrins.',
     alt: 'Deux randonneurs de dos remontent un sentier d’alpage sous les nuages.',
     poster: filmDirectory + 'ecrins.jpg',
-    preview: filmDirectory + 'ecrins-extrait.mp4',
-    backdrop: filmDirectory + 'ecrins-fond.mp4',
+    preview: filmDirectory + 'ecrins-apercu.mp4',
+    backdrop: filmDirectory + 'ecrins-apercu.mp4',
     backdropPoster: filmDirectory + 'ecrins-fond.jpg',
+    previewDuration: 3.3,
     video: filmDirectory + 'ecrins.mp4'
   },
   {
@@ -23,9 +24,10 @@ window.portfolioFilms = [
     note: "Un film pour l'ouverture d'un nouvel atelier de céramique à Grenoble.",
     alt: 'Des mains façonnent le bord d’un récipient en argile.',
     poster: filmDirectory + 'sous-l-arbre.jpg',
-    preview: filmDirectory + 'sous-l-arbre-extrait.mp4',
-    backdrop: filmDirectory + 'sous-l-arbre-fond.mp4',
+    preview: filmDirectory + 'sous-l-arbre-apercu.mp4',
+    backdrop: filmDirectory + 'sous-l-arbre-apercu.mp4',
     backdropPoster: filmDirectory + 'sous-l-arbre-fond.jpg',
+    previewDuration: 3.3,
     video: filmDirectory + 'sous-l-arbre.mp4'
   },
   {
@@ -35,9 +37,10 @@ window.portfolioFilms = [
     note: 'Un film spontané qui suit l’effervescence des poursuivants du groupe de tête au marathon de Paris 2025.',
     alt: 'Un peloton de marathoniens court face à la caméra dans une rue de Paris.',
     poster: filmDirectory + 'quest-for-speed.jpg',
-    preview: filmDirectory + 'quest-for-speed-extrait.mp4',
-    backdrop: filmDirectory + 'quest-for-speed-fond.mp4',
+    preview: filmDirectory + 'quest-for-speed-apercu.mp4',
+    backdrop: filmDirectory + 'quest-for-speed-apercu.mp4',
     backdropPoster: filmDirectory + 'quest-for-speed-fond.jpg',
+    previewDuration: 7.1,
     video: filmDirectory + 'quest-for-speed.mp4'
   },
   {
@@ -47,9 +50,10 @@ window.portfolioFilms = [
     note: 'Un film pour montrer le lien qui se crée entre une artiste céramiste et son nouveau tour de poterie.',
     alt: 'Une céramiste façonne un vase sur un tour dans un atelier lumineux.',
     poster: filmDirectory + 'unboxing.jpg',
-    preview: filmDirectory + 'unboxing-extrait.mp4',
-    backdrop: filmDirectory + 'unboxing-fond.mp4',
+    preview: filmDirectory + 'unboxing-apercu.mp4',
+    backdrop: filmDirectory + 'unboxing-apercu.mp4',
     backdropPoster: filmDirectory + 'unboxing-fond.jpg',
+    previewDuration: 17.1,
     video: filmDirectory + 'unboxing.mp4'
   },
   {
@@ -59,9 +63,10 @@ window.portfolioFilms = [
     note: 'Un film pour le lancement d’une nouvelle maison d’édition de photographes émergents. La saison 1 se déroule à Marseille.',
     alt: 'Des voiliers au mouillage dans le reflet du soleil.',
     poster: filmDirectory + 'saison-1.jpg',
-    preview: filmDirectory + 'saison-1-extrait.mp4',
-    backdrop: filmDirectory + 'saison-1-fond.mp4',
+    preview: filmDirectory + 'saison-1-apercu.mp4',
+    backdrop: filmDirectory + 'saison-1-apercu.mp4',
     backdropPoster: filmDirectory + 'saison-1-fond.jpg',
+    previewDuration: 4.8,
     video: filmDirectory + 'saison-1.mp4'
   },
   {
@@ -71,7 +76,9 @@ window.portfolioFilms = [
     note: 'Un projet personnel : la beauté d’une simple journée entre amis à grimper sur le spot de bloc mythique de Fontainebleau.',
     alt: 'Une main touche un mur dans un plan en noir et blanc.',
     poster: filmDirectory + 'fontainebleau.jpg',
-    preview: filmDirectory + 'fontainebleau-extrait.mp4',
+    preview: filmDirectory + 'fontainebleau-apercu.mp4',
+    backdrop: filmDirectory + 'fontainebleau-apercu.mp4',
+    previewDuration: 3.3,
     video: filmDirectory + 'fontainebleau.mp4'
   },
   {
@@ -91,7 +98,9 @@ window.portfolioFilms = [
     note: 'Un film promotionnel pour la sortie de la nouvelle saison de Corusque, avec de nouveaux photographes marseillais.',
     alt: 'Une rue de Marseille longe la mer au pied des immeubles.',
     poster: filmDirectory + 'mi-saison-marseille.jpg',
-    preview: filmDirectory + 'mi-saison-marseille-extrait.mp4',
+    preview: filmDirectory + 'mi-saison-marseille-apercu.mp4',
+    backdrop: filmDirectory + 'mi-saison-marseille-apercu.mp4',
+    previewDuration: 2.4,
     video: filmDirectory + 'mi-saison-marseille.mp4'
   },
   {
@@ -101,7 +110,9 @@ window.portfolioFilms = [
     note: 'Un film pour montrer l’envers du décor : ce qu’il s’est passé à Marseille lors du tournage du film de lancement de Corusque.',
     alt: 'Un membre de l’équipe, casquette sur la tête, regarde les toits de Marseille.',
     poster: filmDirectory + 'making-of-saison-1.jpg',
-    preview: filmDirectory + 'making-of-saison-1-extrait.mp4',
+    preview: filmDirectory + 'making-of-saison-1-apercu.mp4',
+    backdrop: filmDirectory + 'making-of-saison-1-apercu.mp4',
+    previewDuration: 3.3,
     video: filmDirectory + 'making-of-saison-1.mp4'
   }
 ];

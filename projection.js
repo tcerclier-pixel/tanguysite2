@@ -39,7 +39,15 @@
     if (!homeSlides.every(Boolean) || !films.length) return;
     const introStartAt = Number(homeSlides[0].dataset.startAt);
     if (introStartAt > 0) {
-      const seekIntro = () => { homeSlides[0].currentTime = introStartAt; };
+      const seekIntro = () => {
+        const intro = homeSlides[0];
+        if (intro.currentTime >= introStartAt) {
+          intro.classList.remove('is-seeking');
+          return;
+        }
+        intro.addEventListener('seeked', () => intro.classList.remove('is-seeking'), { once: true });
+        intro.currentTime = introStartAt;
+      };
       if (homeSlides[0].readyState >= 1) seekIntro();
       else homeSlides[0].addEventListener('loadedmetadata', seekIntro, { once: true });
     }
@@ -96,6 +104,7 @@
     let homeSlideTimer;
     let workIndex = -1;
     let workInView = false;
+    const homeFilmDuration = index => Math.round((films[index].previewDuration || 5) * 1000);
 
     function focusView() {
       const target = activeLink === homeLink ? homeLink : byId(activeLink.hash.slice(1)).querySelector('h2');
@@ -132,7 +141,7 @@
       return activeLink === homeLink && !document.hidden && !dialog.open && !motion.matches;
     }
 
-    function scheduleHomeFilm(delay = 5000, position = (homeOrderPosition + 1) % homeFilmOrder.length) {
+    function scheduleHomeFilm(delay = homeFilmDuration(homeFilmIndex), position = (homeOrderPosition + 1) % homeFilmOrder.length) {
       clearTimeout(homeSlideTimer);
       if (!canPlayHome()) return;
       homeSlideTimer = setTimeout(() => showHomeFilm(position), delay);
