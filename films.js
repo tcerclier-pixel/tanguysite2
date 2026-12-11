@@ -69,7 +69,7 @@ window.portfolioFilms = [
     video: filmDirectory + 'fontainebleau.mp4'
   },
   {
-    title: 'Soirée Baldoria - AVNIER x Cupra (lancement de la collaboration)',
+    title: 'Soirée Baldoria - AVNIER x Cupra',
     category: 'Événement',
     note: 'Une soirée pour célébrer le lancement de la collaboration entre AVNIER et CUPRA.',
     alt: 'Deux femmes portant des tee-shirts Baldoria échangent dans un atelier.',
@@ -78,7 +78,7 @@ window.portfolioFilms = [
     video: filmDirectory + 'baldoria.mp4'
   },
   {
-    title: 'Bannière Mi Saison (Marseille) - Corusque',
+    title: 'Bannière Mi Saison - Corusque',
     category: 'Bord de mer',
     note: 'La bannière de mi-saison de Corusque, tournée à Marseille.',
     alt: 'Une rue de Marseille longe la mer au pied des immeubles.',
