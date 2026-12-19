@@ -60,7 +60,6 @@
     const medium = film => film.video || film.player ? 'Film' : film.preview ? 'Extrait' : 'Photographie';
     const actions = { Film: 'Voir le film', Extrait: 'Voir l’extrait', Photographie: 'Ouvrir l’image' };
     const action = film => actions[medium(film)];
-    const screeningType = film => film.category === 'Promotionnel' ? 'Film promotionnel' : film.category;
     const workPreviewSource = film => film.video || film.backdrop;
     const isFourThree = ratio => Math.abs(ratio - 4 / 3) < 0.02;
     const setFilmAspect = (
@@ -124,7 +123,7 @@
       screeningIndex = index;
       clearScreening();
       byId('screening-title').textContent = film.title;
-      byId('screening-type').textContent = screeningType(film);
+      byId('screening-type').textContent = film.category;
       screeningNote.textContent = film.note || '';
       screeningNote.hidden = !film.note;
       screeningCount.textContent = padded(index + 1) + ' / ' + padded(films.length);
@@ -181,7 +180,7 @@
     }
 
     function mayPlayWork() {
-      return activeLink?.hash === '#realisations' && workInView && !document.hidden && !dialog.open && !motion.matches;
+      return activeLink === worksLink && workInView && !document.hidden && !dialog.open && !motion.matches;
     }
 
     function syncWorkPreview() {
@@ -277,7 +276,7 @@
       open.setAttribute('aria-haspopup', 'dialog');
       const category = document.createElement('span');
       category.className = 'mobile-work-category';
-      category.textContent = screeningType(film);
+      category.textContent = film.category;
       const title = document.createElement('span');
       title.className = 'mobile-work-title';
       title.textContent = film.title;

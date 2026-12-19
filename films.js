@@ -20,7 +20,7 @@ window.portfolioFilms = [
   {
     title: "Sous l'arbre - Atelier de céramique Sasha Mackiewicz",
     galleryTitle: "Sous l'arbre · Atelier de céramique Sasha Mackiewicz",
-    category: 'Promotionnel',
+    category: 'Film de marque',
     note: "Un film pour l'ouverture d'un nouvel atelier de céramique à Grenoble.",
     alt: 'Des mains façonnent le bord d’un récipient en argile.',
     poster: filmDirectory + 'sous-l-arbre.jpg',
@@ -58,7 +58,7 @@ window.portfolioFilms = [
   {
     title: 'Bannière Saison 1 - Corusque',
     galleryTitle: 'Bannière Saison 1 · Corusque',
-    category: 'Promotionnel',
+    category: 'Film de marque',
     note: 'Un film pour le lancement d’une nouvelle maison d’édition de photographes émergents. La saison 1 se déroule à Marseille.',
     alt: 'Des voiliers au mouillage dans le reflet du soleil.',
     poster: filmDirectory + 'saison-1.jpg',
@@ -82,7 +82,7 @@ window.portfolioFilms = [
   {
     title: 'Événement Baldoria - AVNIER x Cupra',
     galleryTitle: 'Événement Baldoria · AVNIER x Cupra',
-    category: 'Promotionnel',
+    category: 'Film de marque',
     note: 'Un événement de lancement de la collaboration entre les marques AVNIER et CUPRA, organisé par Baldoria, avec peut-être une prestation live de Disiz.',
     alt: 'Deux femmes portant des tee-shirts Baldoria échangent dans un atelier.',
     poster: filmDirectory + 'baldoria.jpg',
@@ -93,8 +93,8 @@ window.portfolioFilms = [
   {
     title: 'Bannière mi Saison - Corusque',
     galleryTitle: 'Bannière mi Saison · Corusque',
-    category: 'Promotionnel',
-    note: 'Un film promotionnel pour la sortie de la nouvelle saison de Corusque, avec de nouveaux photographes marseillais.',
+    category: 'Film de marque',
+    note: 'Un film de marque pour la sortie de la nouvelle saison de Corusque, avec de nouveaux photographes marseillais.',
     alt: 'Une rue de Marseille longe la mer au pied des immeubles.',
     poster: filmDirectory + 'mi-saison-marseille.jpg',
     preview: filmDirectory + 'mi-saison-marseille-apercu.mp4',
