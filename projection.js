@@ -265,6 +265,26 @@
       return card;
     });
     byId('works-grid').replaceChildren(...cards);
+    const alignSlide = slide => slide.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const hasScrollEnd = 'onscrollend' in window;
+    let pendingDotSlide = null;
+    let dotScrollTimer;
+    for (const event of ['pointerdown', 'wheel', 'keydown']) {
+      window.addEventListener(event, () => { pendingDotSlide = null; }, { capture: true, passive: true });
+    }
+    function finishDotJump() {
+      const slide = pendingDotSlide;
+      pendingDotSlide = null;
+      // Safari peut terminer un défilement commencé avant l’appui sur le point.
+      if (slide && !dialog.open && Math.abs(slide.getBoundingClientRect().top) > 1) alignSlide(slide);
+    }
+    function waitForScrollEnd() {
+      if (!pendingDotSlide) return;
+      clearTimeout(dotScrollTimer);
+      dotScrollTimer = setTimeout(finishDotJump, 150);
+    }
+    if (hasScrollEnd) window.addEventListener('scrollend', finishDotJump);
+    else window.addEventListener('scroll', waitForScrollEnd, { passive: true });
     const mobileCards = films.map((film, index) => {
       const slide = document.createElement('article');
       slide.className = 'mobile-work-slide';
@@ -291,10 +311,12 @@
       dot.type = 'button';
       dot.className = 'mobile-work-dot';
       dot.setAttribute('aria-label', 'Aller au projet ' + padded(index + 1) + ' : ' + galleryTitle(film));
-      dot.addEventListener('click', () => slide.scrollIntoView({
-        behavior: motion.matches ? 'auto' : 'smooth',
-        block: 'start'
-      }));
+      dot.addEventListener('click', () => {
+        pendingDotSlide = Math.abs(slide.getBoundingClientRect().top) > 1 ? slide : null;
+        alignSlide(slide);
+        selectWork(index);
+        if (!hasScrollEnd) waitForScrollEnd();
+      });
       mobileDots.append(dot);
       return { slide, open, dot };
     });
@@ -401,18 +423,17 @@
         syncWorkPreview();
       }, { threshold: [0, 0.25] });
       observer.observe(workFrame);
-      const mobileObserver = new IntersectionObserver(entries => {
-        const current = entries
-          .filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (current && current.intersectionRatio >= 0.4) {
-          selectWork(Number(current.target.dataset.filmIndex));
-        }
-      }, { threshold: [0.4, 0.6, 0.8] });
-      mobileCards.forEach(({ slide }, index) => {
-        slide.dataset.filmIndex = String(index);
-        mobileObserver.observe(slide);
-      });
+      const mobileObserver = new IntersectionObserver(() => {
+        if (pendingDotSlide) return;
+        // Une notification peut dater d’avant le dernier appui sur un point.
+        const middle = document.documentElement.clientHeight / 2;
+        const index = mobileCards.findIndex(({ slide }) => {
+          const { top, bottom } = slide.getBoundingClientRect();
+          return top <= middle && bottom > middle;
+        });
+        if (index >= 0) selectWork(index);
+      }, { threshold: [0, 0.5, 1] });
+      mobileCards.forEach(({ slide }) => mobileObserver.observe(slide));
     } else {
       workInView = true;
     }
