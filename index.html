@@ -64,10 +64,10 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261219-portrait">
-  <noscript><style>#work-preview-open, .controls { display: none; }</style></noscript>
+  <link rel="stylesheet" href="styles.css?v=20261220-video">
+  <noscript><style>#work-preview-open, .controls { display: none; } #work-preview-poster[hidden] { display: block !important; }</style></noscript>
   <script defer src="films.js?v=20261219-2"></script>
-  <script defer src="projection.js?v=20261219-2"></script>
+  <script defer src="projection.js?v=20261220-video"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -84,8 +84,7 @@
   <main id="contenu">
     <section id="realisations" class="gallery" aria-labelledby="works-title">
       <div id="work-preview-frame">
-        <img id="work-preview-poster" src="Assets%20Site%20Tanguy/FILMS/web/ecrins-fond.jpg" alt="" width="1600" height="1074" loading="lazy">
-        <video id="work-preview-video" muted playsinline loop preload="none" aria-hidden="true" hidden></video>
+        <img id="work-preview-poster" src="Assets%20Site%20Tanguy/FILMS/web/ecrins-fond.jpg" alt="" width="1600" height="1074" loading="lazy" hidden>
         <button id="work-preview-open" type="button" aria-haspopup="dialog" aria-label="Voir Souvenirs de famille - Les Écrins"></button>
       </div>
       <div class="margins">

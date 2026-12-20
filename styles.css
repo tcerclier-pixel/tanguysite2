@@ -217,9 +217,9 @@ noscript .work-card::after { content: ''; }
 noscript .work-card:is(:hover, :focus-visible)::after { transform: rotate(90deg); }
 .gallery :focus-visible { outline-color: white; }
 #work-preview-frame { position: fixed; inset: 0; z-index: -1; overflow: hidden; touch-action: pan-y; background: #000; }
+#work-preview-frame .work-video-layer { position: absolute; inset: 0; background: #000; }
 #work-preview-frame img, #work-preview-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-#work-preview-frame.is-four-three #work-preview-poster,
-#work-preview-frame.is-four-three #work-preview-video {
+#work-preview-frame .is-four-three {
   inset: auto;
   top: 50%;
   left: 50%;
@@ -229,8 +229,7 @@ noscript .work-card:is(:hover, :focus-visible)::after { transform: rotate(90deg)
   object-fit: contain;
   background: #000;
 }
-#work-preview-frame.is-four-three-cropped #work-preview-poster,
-#work-preview-frame.is-four-three-cropped #work-preview-video { object-fit: cover; }
+#work-preview-frame .is-four-three-cropped { object-fit: cover; }
 .work-preview-nav { position: absolute; right: 0; top: -44px; display: none; pointer-events: auto; }
 .work-preview-nav button { display: grid; width: 44px; height: 44px; place-items: center; color: white; }
 .prose { max-width: 62ch; line-height: 1.65; text-align: justify; }
@@ -296,8 +295,7 @@ dialog :focus-visible { outline-color: var(--sage); }
   .mobile-work-dot[aria-current="true"]::before { background: white; transform: scale(1.4); }
   .mobile-work-dot:focus-visible { outline: 1px solid white; outline-offset: -2px; }
   #work-preview-frame::after { position: absolute; z-index: 0; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 48%), transparent 32%, transparent 58%, rgb(0 0 0 / 50%)); content: ""; pointer-events: none; }
-  #work-preview-frame.is-four-three #work-preview-poster,
-  #work-preview-frame.is-four-three #work-preview-video {
+  #work-preview-frame .is-four-three {
     inset: 0;
     top: 0;
     left: 0;

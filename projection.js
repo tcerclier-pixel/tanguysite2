@@ -44,7 +44,6 @@
     const screeningNote = byId('screening-note');
     const workFrame = byId('work-preview-frame');
     const workPoster = byId('work-preview-poster');
-    const workVideo = byId('work-preview-video');
     const workOpen = byId('work-preview-open');
     const workPrev = byId('work-preview-prev');
     const workNext = byId('work-preview-next');
@@ -82,6 +81,8 @@
     let screeningOpener;
     let workIndex = -1;
     let workInView = false;
+    let selectedVideo = null;
+    let visibleVideo = null;
 
     function focusView() {
       const section = byId(activeLink.hash.slice(1)) || byId('realisations');
@@ -179,41 +180,88 @@
       showScreening(wrapped(screeningIndex + step));
     }
 
-    function mayPlayWork() {
-      return activeLink === worksLink && workInView && !document.hidden && !dialog.open && !motion.matches;
+    function discardVideo(video) {
+      if (!video) return;
+      video.pause();
+      video.parentElement.remove();
+      video.removeAttribute('src');
+      video.load();
+    }
+
+    function cancelPendingVideo() {
+      if (selectedVideo !== visibleVideo) discardVideo(selectedVideo);
+      selectedVideo = null;
+    }
+
+    function stopWorkVideos() {
+      cancelPendingVideo();
+      discardVideo(visibleVideo);
+      visibleVideo = null;
+    }
+
+    function showWorkPoster(film) {
+      setFilmAspect(workPoster, film, 0);
+      workPoster.src = film.backdropPoster;
+      workPoster.alt = film.alt;
+      workPoster.hidden = false;
+    }
+
+    function startWorkVideo(film, clip) {
+      const layer = document.createElement('div');
+      layer.className = 'work-video-layer';
+      const video = document.createElement('video');
+      video.muted = true;
+      video.playsInline = true;
+      video.loop = true;
+      video.setAttribute('aria-hidden', 'true');
+      selectedVideo = video;
+      setFilmAspect(video, film, 0);
+      video.addEventListener('loadedmetadata', () => {
+        if (video.videoHeight) setFilmAspect(video, film, video.videoWidth / video.videoHeight);
+      }, { once: true });
+
+      // L’ancien film continue devant le nouveau jusqu’à sa première image décodée.
+      function reveal() {
+        if (selectedVideo !== video) return;
+        discardVideo(visibleVideo);
+        visibleVideo = video;
+        video.id = 'work-preview-video';
+      }
+      function fallback() {
+        if (selectedVideo !== video) return;
+        stopWorkVideos();
+        showWorkPoster(film);
+      }
+      video.addEventListener('error', fallback, { once: true });
+      layer.append(video);
+      workFrame.prepend(layer);
+      workPoster.hidden = true;
+      video.src = clip;
+      const firstFrame = video.requestVideoFrameCallback
+        ? new Promise(resolve => video.requestVideoFrameCallback(resolve))
+        : Promise.resolve();
+      Promise.all([video.play(), firstFrame]).then(reveal, fallback);
     }
 
     function syncWorkPreview() {
-      const clip = workPreviewSource(films[workIndex]);
-      if (!clip || !mayPlayWork()) {
-        workVideo.pause();
-        if (workVideo.currentTime > 0) workVideo.currentTime = 0;
-        workVideo.hidden = true;
-        return;
+      const film = films[workIndex];
+      const clip = workPreviewSource(film);
+      if (!clip || motion.matches) {
+        stopWorkVideos();
+        showWorkPoster(film);
+      } else if (activeLink !== worksLink || !workInView || document.hidden || dialog.open) {
+        stopWorkVideos();
+        workPoster.hidden = true;
+      } else if (!selectedVideo) {
+        startWorkVideo(film, clip);
       }
-      if (workVideo.getAttribute('src') !== clip) workVideo.src = clip;
-      if (!workVideo.paused && workVideo.readyState >= 2) {
-        workVideo.hidden = false;
-        return;
-      }
-      workVideo.play().catch(() => { /* L’affiche est visible jusqu’à la lecture effective. */ });
     }
 
     function selectWork(index) {
       if (dialog.open || index === workIndex) return;
+      cancelPendingVideo();
       workIndex = index;
       const film = films[index];
-      const previewSource = workPreviewSource(film);
-      setFilmAspect(workFrame, film, 0);
-      setFilmAspect(workVideo, film, 0);
-      workVideo.hidden = true;
-      if (workVideo.hasAttribute('src') && workVideo.getAttribute('src') !== previewSource) {
-        workVideo.pause();
-        workVideo.removeAttribute('src');
-        workVideo.load();
-      }
-      workPoster.src = film.backdropPoster;
-      workPoster.alt = film.alt;
       workOpen.setAttribute('aria-label', action(film) + ' · ' + galleryTitle(film));
       workPrev.setAttribute('aria-label', 'Aperçu précédent · ' + galleryTitle(films[wrapped(index - 1)]));
       workNext.setAttribute('aria-label', 'Aperçu suivant · ' + galleryTitle(films[wrapped(index + 1)]));
@@ -329,15 +377,6 @@
     workPrev.hidden = workNext.hidden = films.length < 2;
     workPrev.addEventListener('click', () => changeWork(-1));
     workNext.addEventListener('click', () => changeWork(1));
-    workVideo.addEventListener('playing', () => {
-      const film = films[workIndex];
-      const clip = workPreviewSource(film);
-      const aspectRatio = workVideo.videoWidth / workVideo.videoHeight;
-      setFilmAspect(workVideo, film, aspectRatio);
-      setFilmAspect(workFrame, film, aspectRatio);
-      workVideo.hidden = !mayPlayWork() || !clip || workVideo.currentSrc !== new URL(clip, document.baseURI).href;
-    });
-    workVideo.addEventListener('error', () => { workVideo.hidden = true; });
     selectWork(0);
     byId('works-browser').hidden = false;
 
