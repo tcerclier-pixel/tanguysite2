@@ -53,6 +53,7 @@
     const main = byId('contenu');
     const worksLink = header.querySelector('.nav-works');
     const navigation = [...header.querySelectorAll('.site-nav a')];
+    const contactLink = header.querySelector('a[href="#contact"]');
     const siteTitle = document.title;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const padded = value => String(value).padStart(2, '0');
@@ -273,7 +274,20 @@
         item.open.setAttribute('aria-current', String(i === index));
         item.dot.setAttribute('aria-current', String(i === index));
       });
+      positionMobileDots();
       syncWorkPreview();
+    }
+
+    function positionMobileDots() {
+      if (workIndex < 0 || dialog.open || !mobileWorks.clientHeight) return;
+      const { slide, category } = mobileCards[workIndex];
+      const contact = contactLink.getBoundingClientRect();
+      const label = category.getBoundingClientRect();
+      // Mesurer dans la fiche elle-même pour garder les points stables pendant un balayage.
+      const labelFromBottom = slide.getBoundingClientRect().bottom - (label.top + label.height / 2);
+      const top = contact.bottom - mobileWorks.getBoundingClientRect().top;
+      mobileDots.style.setProperty('--dots-top', top + 'px');
+      mobileDots.style.setProperty('--dots-bottom', (labelFromBottom + contact.height / 2) + 'px');
     }
 
     function changeWork(step) {
@@ -368,9 +382,18 @@
         selectWork(index);
       });
       mobileDots.append(dot);
-      return { slide, open, dot };
+      return { slide, open, dot, category };
     });
     mobileWorks.replaceChildren(...mobileCards.map(item => item.slide));
+    mobileDots.style.setProperty('--dot-count', mobileCards.length);
+    if ('ResizeObserver' in window) {
+      const dotsLayout = new ResizeObserver(positionMobileDots);
+      dotsLayout.observe(header);
+      dotsLayout.observe(mobileWorks);
+      mobileCards.forEach(({ open }) => dotsLayout.observe(open));
+    } else {
+      window.addEventListener('resize', positionMobileDots);
+    }
     workOpen.setAttribute('aria-haspopup', 'dialog');
     workOpen.addEventListener('click', () => openFilm(workIndex, workOpen));
     workPrev.hidden = workNext.hidden = films.length < 2;
@@ -382,6 +405,7 @@
     dialog.addEventListener('close', () => {
       if (dialog.open) return;
       if (header.parentElement === dialog) main.before(header);
+      positionMobileDots();
       clearScreening();
       screeningOpener?.focus({ preventScroll: true });
       screeningOpener = null;

@@ -299,17 +299,18 @@ dialog :focus-visible { outline-color: var(--sage); }
   #works-mobile-dots {
     position: absolute;
     z-index: 2;
-    top: var(--header-room);
-    bottom: max(72px, calc(env(safe-area-inset-bottom) + 36px));
+    top: var(--dots-top, var(--header-room));
+    bottom: var(--dots-bottom, max(72px, calc(env(safe-area-inset-bottom) + 36px)));
     right: max(4px, env(safe-area-inset-right));
     width: 56px;
+    min-height: min(calc(var(--dot-count, 0) * 24px), calc(100% - var(--dots-top, var(--header-room)) - max(72px, env(safe-area-inset-bottom))));
     display: flex;
     flex-direction: column;
     justify-content: center;
     pointer-events: none;
   }
-  .mobile-work-dot { display: grid; place-items: center; flex: 0 1 44px; min-height: 0; width: 100%; pointer-events: auto; touch-action: manipulation; }
-  .mobile-work-dot::before { width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / 55%); content: ""; transition: background .2s, transform .2s; }
+  .mobile-work-dot { display: grid; place-items: center; flex: 0 1 40px; min-height: 0; width: 100%; pointer-events: auto; touch-action: manipulation; }
+  .mobile-work-dot::before { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 55%); content: ""; transition: background .2s, transform .2s; }
   .mobile-work-dot[aria-current="true"]::before { background: white; transform: scale(1.4); }
   .mobile-work-dot:focus-visible { outline: 1px solid white; outline-offset: -2px; }
   #work-preview-frame::after { position: absolute; z-index: 0; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 48%), transparent 32%, transparent 58%, rgb(0 0 0 / 50%)); content: ""; pointer-events: none; }
