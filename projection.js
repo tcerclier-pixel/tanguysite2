@@ -313,7 +313,24 @@
       return card;
     });
     byId('works-grid').replaceChildren(...cards);
-    let dotJumpFrame;
+    let dotTarget = null;
+    let dotSettleTimer;
+    function releaseDotTarget() {
+      clearTimeout(dotSettleTimer);
+      dotTarget = null;
+      mobileWorks.classList.remove('is-jumping');
+    }
+    function settleDotTarget() {
+      if (!dotTarget) return;
+      const top = dotTarget.offsetTop;
+      if (Math.abs(mobileWorks.scrollTop - top) > 1) mobileWorks.scrollTop = top;
+      clearTimeout(dotSettleTimer);
+      dotSettleTimer = setTimeout(releaseDotTarget, 180);
+    }
+    mobileWorks.addEventListener('scroll', settleDotTarget, { passive: true });
+    for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+      mobileWorks.addEventListener(event, releaseDotTarget, { passive: true });
+    }
     const mobileCards = films.map((film, index) => {
       const slide = document.createElement('article');
       slide.className = 'mobile-work-slide';
@@ -344,12 +361,11 @@
       dot.className = 'mobile-work-dot';
       dot.setAttribute('aria-label', 'Aller au projet ' + padded(index + 1) + ' : ' + galleryTitle(film));
       dot.addEventListener('click', () => {
-        // Interrompre l’inertie de la liste avant de la placer sur le film choisi.
-        cancelAnimationFrame(dotJumpFrame);
+        // L’inertie d’un balayage peut continuer après l’appui sur un point.
+        dotTarget = slide;
         mobileWorks.classList.add('is-jumping');
-        mobileWorks.scrollTop = slide.offsetTop;
+        settleDotTarget();
         selectWork(index);
-        dotJumpFrame = requestAnimationFrame(() => mobileWorks.classList.remove('is-jumping'));
       });
       mobileDots.append(dot);
       return { slide, open, dot };
@@ -446,6 +462,7 @@
       }, { threshold: [0, 0.25] });
       observer.observe(workFrame);
       const mobileObserver = new IntersectionObserver(() => {
+        if (dotTarget) return;
         const bounds = mobileWorks.getBoundingClientRect();
         const middle = bounds.top + bounds.height / 2;
         const index = mobileCards.findIndex(({ slide }) => {

@@ -276,7 +276,7 @@ dialog :focus-visible { outline-color: var(--sage); }
     pointer-events: auto;
   }
   .works-mobile::-webkit-scrollbar { display: none; }
-  .works-mobile.is-jumping { overflow-y: hidden; scroll-snap-type: none; }
+  .works-mobile.is-jumping { scroll-snap-type: none; }
   #work-preview-frame { pointer-events: none; }
   #work-preview-open { display: none; }
   .mobile-work-slide {
