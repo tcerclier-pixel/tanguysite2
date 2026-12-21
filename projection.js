@@ -313,26 +313,7 @@
       return card;
     });
     byId('works-grid').replaceChildren(...cards);
-    const alignSlide = slide => slide.scrollIntoView({ behavior: 'instant', block: 'start' });
-    const hasScrollEnd = 'onscrollend' in window;
-    let pendingDotSlide = null;
-    let dotScrollTimer;
-    for (const event of ['pointerdown', 'wheel', 'keydown']) {
-      window.addEventListener(event, () => { pendingDotSlide = null; }, { capture: true, passive: true });
-    }
-    function finishDotJump() {
-      const slide = pendingDotSlide;
-      pendingDotSlide = null;
-      // Safari peut terminer un défilement commencé avant l’appui sur le point.
-      if (slide && !dialog.open && Math.abs(slide.getBoundingClientRect().top) > 1) alignSlide(slide);
-    }
-    function waitForScrollEnd() {
-      if (!pendingDotSlide) return;
-      clearTimeout(dotScrollTimer);
-      dotScrollTimer = setTimeout(finishDotJump, 150);
-    }
-    if (hasScrollEnd) window.addEventListener('scrollend', finishDotJump);
-    else window.addEventListener('scroll', waitForScrollEnd, { passive: true });
+    let dotJumpFrame;
     const mobileCards = films.map((film, index) => {
       const slide = document.createElement('article');
       slide.className = 'mobile-work-slide';
@@ -348,30 +329,32 @@
       const title = document.createElement('span');
       title.className = 'mobile-work-title';
       title.textContent = film.title;
+      const callToAction = document.createElement('span');
+      callToAction.className = 'mobile-work-action';
+      callToAction.textContent = action(film);
       const count = document.createElement('span');
       count.className = 'mobile-work-count';
       count.textContent = padded(index + 1) + ' / ' + padded(films.length);
-      open.append(category, title, count);
+      open.append(category, title, callToAction);
       open.addEventListener('click', () => openFilm(index, open));
-      slide.append(open);
+      slide.append(open, count);
 
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'mobile-work-dot';
       dot.setAttribute('aria-label', 'Aller au projet ' + padded(index + 1) + ' : ' + galleryTitle(film));
       dot.addEventListener('click', () => {
-        pendingDotSlide = Math.abs(slide.getBoundingClientRect().top) > 1 ? slide : null;
-        alignSlide(slide);
+        // Interrompre l’inertie de la liste avant de la placer sur le film choisi.
+        cancelAnimationFrame(dotJumpFrame);
+        mobileWorks.classList.add('is-jumping');
+        mobileWorks.scrollTop = slide.offsetTop;
         selectWork(index);
-        if (!hasScrollEnd) waitForScrollEnd();
+        dotJumpFrame = requestAnimationFrame(() => mobileWorks.classList.remove('is-jumping'));
       });
       mobileDots.append(dot);
       return { slide, open, dot };
     });
     mobileWorks.replaceChildren(...mobileCards.map(item => item.slide));
-    mobileCards.forEach((item, index) => {
-      item.dot.setAttribute('aria-current', String(index === workIndex));
-    });
     workOpen.setAttribute('aria-haspopup', 'dialog');
     workOpen.addEventListener('click', () => openFilm(workIndex, workOpen));
     workPrev.hidden = workNext.hidden = films.length < 2;
@@ -463,15 +446,14 @@
       }, { threshold: [0, 0.25] });
       observer.observe(workFrame);
       const mobileObserver = new IntersectionObserver(() => {
-        if (pendingDotSlide) return;
-        // Une notification peut dater d’avant le dernier appui sur un point.
-        const middle = document.documentElement.clientHeight / 2;
+        const bounds = mobileWorks.getBoundingClientRect();
+        const middle = bounds.top + bounds.height / 2;
         const index = mobileCards.findIndex(({ slide }) => {
           const { top, bottom } = slide.getBoundingClientRect();
           return top <= middle && bottom > middle;
         });
         if (index >= 0) selectWork(index);
-      }, { threshold: [0, 0.5, 1] });
+      }, { root: mobileWorks, threshold: [0, 0.5, 1] });
       mobileCards.forEach(({ slide }) => mobileObserver.observe(slide));
     } else {
       workInView = true;
